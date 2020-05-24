@@ -55,7 +55,7 @@ AFRAME.registerComponent('rotation-reader', {
     console.log(hslColor)
     
     document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
-    //document.querySelector('a-plane').setAttribute('color', hslColor)
+    document.querySelector('a-plane').setAttribute('color', hslColor)
   }
 });
 
