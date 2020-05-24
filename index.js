@@ -26,9 +26,9 @@ AFRAME.registerComponent('rotation-reader', {
     }
     
     function getSaturation(position) {
-      const z = Math.round(100 - position.z)
+      const z = Math.round(position.z + 50)
       if (z > 100) {
-        return 100
+        return 100 - z
       } else if (z < 0) {
         return 0
       } else {
