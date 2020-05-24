@@ -13,13 +13,13 @@ AFRAME.registerComponent('rotation-reader', {
     const position = this.el.object3D.position
     
     function getHue(position) {
-      const x = Math.abs(position.)
+      const x = Math.abs(position.z)
  
       return x > 360 ? 360 : x
     }
     
     function getSaturation(position) {
-      const z = Math.round(Math.abs(100 - position.z))
+      const z = Math.round(Math.abs(100 - position.x))
       return z > 100 ? 100 : z
     }
     
@@ -28,7 +28,10 @@ AFRAME.registerComponent('rotation-reader', {
       return y > 100 ? 100 : y
     }
     
-    document.querySelector('a-scene').setAttribute('background', `color: hsl(${getHue(position)}, ${getSaturation(position)}%, ${getLightness(position)}%)`)
+    const hslColor = `hsl(${getHue(position)}, ${getSaturation(position)}%, ${getLightness(position)}%)`
+    
+    document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
+    //document.querySelector('a-plane').setAttribute('color', hslColor)
   }
 });
 
