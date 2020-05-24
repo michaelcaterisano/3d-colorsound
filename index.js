@@ -11,10 +11,10 @@ AFRAME.registerComponent('rotation-reader', {
 
     // `position` is a three.js Vector3.
     const position = this.el.object3D.position
-    console.log(position)
-    // const x = scale(position.x, )
     
-    document.querySelector('a-scene').setAttribute('background', `color: hsl(${position.x}, ${Math.abs(position.y)}%, 50%)`)
+    function get
+    
+    document.querySelector('a-scene').setAttribute('background', `color: hsl(${Math.abs(position.x)}, ${Math.round(Math.abs(position.z))}%, ${Math.round(position.y) + 50}%)`)
   }
 });
 
