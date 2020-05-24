@@ -12,9 +12,23 @@ AFRAME.registerComponent('rotation-reader', {
     // `position` is a three.js Vector3.
     const position = this.el.object3D.position
     
-    function get
+    function getHue(position) {
+      const x = Math.abs(position.)
+ 
+      return x > 360 ? 360 : x
+    }
     
-    document.querySelector('a-scene').setAttribute('background', `color: hsl(${Math.abs(position.x)}, ${Math.round(Math.abs(position.z))}%, ${Math.round(position.y) + 50}%)`)
+    function getSaturation(position) {
+      const z = Math.round(Math.abs(100 - position.z))
+      return z > 100 ? 100 : z
+    }
+    
+    function getLightness(position) {
+      const y = Math.round(Math.abs(position.y + 50))
+      return y > 100 ? 100 : y
+    }
+    
+    document.querySelector('a-scene').setAttribute('background', `color: hsl(${getHue(position)}, ${getSaturation(position)}%, ${getLightness(position)}%)`)
   }
 });
 
