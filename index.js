@@ -13,22 +13,43 @@ AFRAME.registerComponent('rotation-reader', {
     const position = this.el.object3D.position
     
     function getHue(position) {
-      const x = Math.abs(position.x)
+      const x = position.x
  
-      return x > 360 ? 360 : x
+      if (x > 360) {
+        return 360
+      } else if (x < 0) {
+        const absX = Math.abs(x)
+        return absX > 360 ? 360 : absX
+      } else {
+        return x
+      }
     }
     
     function getSaturation(position) {
-      const z = Math.round(Math.abs(100 - position.z))
-      return z > 100 ? 100 : z
+      const z = Math.round(100 - position.z)
+      if (z > 100) {
+        return 100
+      } else if (z < 0) {
+        return 0
+      } else {
+        return z
+      }
     }
     
     function getLightness(position) {
-      const y = Math.round(Math.abs(position.y + 50))
-      return y > 100 ? 100 : y
+      const y = Math.round(position.y + 50)
+      if (y > 100) {
+        return 100
+      } else if (y < 0) {
+        return 0
+      } else {
+        return y
+      }
     }
     
     const hslColor = `hsl(${getHue(position)}, ${getSaturation(position)}%, ${getLightness(position)}%)`
+    
+    console.log(hslColor)
     
     document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
     //document.querySelector('a-plane').setAttribute('color', hslColor)
