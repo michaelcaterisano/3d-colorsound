@@ -3,56 +3,59 @@ const osc = new Tone.OmniOscillator({frequency: 440}).toMaster()
 AFRAME.registerComponent('rotation-reader', {
   
   init: function() {
-    this.startSynth()
   },
   
   startSynth: function() {
-    const toneSphere = document.querySelector("#tone-sphere")
-    toneSphere.addEventListener('')
-    osc.frequency.value = this.el.object3D.position.x;
-    osc.start();
+
   },
   
   updateSynth: function() {
-    osc.frequency.value = this.el.object3D.position.x;
   },
   
   getFrequency: function() {
     
   },
   
+  _scale: function(value, inMin, inMax, outMin, outMax) {
+    return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
+  },
+  
+  _getHue: function() {
+    return Math.abs(this.el.object3D.position.x)
+  },
+  
+  _getSaturation: function() {
+    return Math.round(Math.abs(this.el.object3D.position.z))
+  },
+  _getLightness: function() {
+    return Math.round(Math.abs(this.el.object3D.position.z + 50))
+  },
+  
   tick: function () {
-    this.updateSynth()
-    // `this.el` is the element.
-    // `object3D` is the three.js object.
-
-    // `rotation` is a three.js Euler using radians. `quaternion` also available.
-    // console.log(this.el.object3D.rotation);
-    function scale(value, inMin, inMax, outMin, outMax) {
-  return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
-}
+    //this.updateSynth()
+   
+   
 
     // `position` is a three.js Vector3.
     const position = this.el.object3D.position
         
-    function getHueMod(position) {
-      return Math.abs(position.x)
-    }
+    // function getHueMod(position) {
+    //   return Math.abs(position.x)
+    // }
     
-    function getSaturationMod(position) {
-      return Math.round(Math.abs(position.z))
-    }
+//     function getSaturationMod(position) {
+//       return Math.round(Math.abs(position.z))
+//     }
     
-    function getLightnessMod(position) {
-      return Math.round(Math.abs(position.y + 50))
-    }
+//     function getLightnessMod(position) {
+//       return Math.round(Math.abs(position.y + 50))
+//     }
     
-    const hslColor = `hsl(${getHueMod(position)}, ${100}%, ${getLightnessMod(position)}%)`
+    const hslColor = `hsl(${this._getHue()}, ${100}%, ${this._getLightness()}%)`
     
     console.log(hslColor)
     
     document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
-    
     
     const planes = document.querySelectorAll('a-plane')
     planes.forEach(plane => plane.setAttribute('color', hslColor))

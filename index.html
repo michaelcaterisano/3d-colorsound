@@ -8,7 +8,6 @@
     <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
     <script type="text/javascript" src="index.js"></script>
     <script type="text/javascript" src="https://unpkg.com/tone@13.8.25/build/Tone.js"></script>
-    <script type="text/javaScript" src="https://unpkg.com/color-convert@2.0.1/build/color-convert.js"></script>
     <script src="rotationReader.js"></script>
 
     
@@ -23,7 +22,13 @@
     
  
     <a-scene fog>
-      <a-camera look-controls wasd-controls="acceleration:3000; fly:false" position="0 2 0" rotation-reader></a-camera>
+      <a-camera look-controls wasd-controls="acceleration:3000; fly:false" position="0 2 0" rotation-reader>
+        <a-entity cursor="fuse: true; fuseTimeout: 500"
+            position="0 0 -1"
+            geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+            material="color: black; shader: flat">
+        </a-entity>
+      </a-camera>
       
 <!--       <a-sphere position="0 0 100" radius="5" color="green" shadow></a-sphere> -->
       <a-sphere id="tone-sphere" position="0 0 -100" radius="5" color="green" shadow></a-sphere>
