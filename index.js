@@ -84,7 +84,3 @@ AFRAME.registerComponent('rotation-reader', {
 80 should be 80
 
 100 - (100 % 80)
-
-201 sould be 99nb
-
-100 - 
