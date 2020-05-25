@@ -1,15 +1,11 @@
-const osc = new Tone.OmniOscillator({frequency: 440})
+const osc = new Tone.OmniOscillator({frequency: 440}).toMaster()
 const env = new Tone.AmplitudeEnvelope({
   attack: .3,
   decay: 0,
   sustain: 0,
-  release: 0.3,
+  release: 0.5,
 })
 
-osc.start()
-
-osc.chain(env)
-env.toMaster()
 
 AFRAME.registerComponent('rotation-reader', {
   
@@ -17,7 +13,13 @@ AFRAME.registerComponent('rotation-reader', {
     this.playing = false;
     
     const toneSphere = document.querySelector('#tone-sphere')
-    toneSphere.addEventListener('fusing', () => this.togglePlaying())
+    toneSphere.addEventListener('fusing', () => this.startSynth())
+  },
+  
+  startSynth: function() {
+    console.log('start')
+    osc.start();
+    console.log(osc)
   },
 
   togglePlaying: function() {
@@ -28,8 +30,9 @@ AFRAME.registerComponent('rotation-reader', {
       this.playing = true;
     } 
     else {
-      osc.stop()
       env.triggerRelease()
+      osc.stop()
+
       this.playing = false;
     }  
   },
