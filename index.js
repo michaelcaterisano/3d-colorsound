@@ -14,7 +14,6 @@ AFRAME.registerComponent('rotation-reader', {
     
     function getHue(position) {
       const x = position.x
- 
       if (x > 360) {
         return 360
       } else if (x < 0) {
@@ -35,7 +34,6 @@ AFRAME.registerComponent('rotation-reader', {
       }else {
         result = z
       }
-      
       return result > 100 ? 100 : result;
     }
     
@@ -50,7 +48,21 @@ AFRAME.registerComponent('rotation-reader', {
       }
     }
     
-    const hslColor = `hsl(${getHue(position)}, ${getSaturation(position)}%, ${getLightness(position)}%)`
+    
+    
+    function getHueMod(position) {
+      return Math.abs(position.x)
+    }
+    
+    function getSaturationMod(position) {
+      return Math.round(Math.abs(position.z)) % 100
+    }
+    
+    function getLightnessMod(position) {
+      return Math.round(Math.abs(position.y + 50)) % 100
+    }
+    
+    const hslColor = `hsl(${getHueMod(position)}, ${getSaturationMod(position)}%, ${getLightnessMod(position)}%)`
     
     console.log(hslColor)
     
