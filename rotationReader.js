@@ -1,95 +1,94 @@
-const env = new Tone.AmplitudeEnvelope({
-  "attack": 0.1,
-	"decay": 0.2,
-	"sustain": 1.0,
-	"release": 0.8
-})
-const osc = new Tone.Oscillator(440, "sine").toMaster().start()
 
 
-AFRAME.registerComponent('rotation-reader', {
-  
+AFRAME.registerComponent("rotation-reader", {
   init: function() {
     this.playing = false;
-    
-    const toneSphere = document.querySelector('#tone-sphere')
-    //toneSphere.addEventListener('fusing', () => this.togglePlaying())
+
+    const toneSphere = document.querySelector("#tone-sphere");
+    toneSphere.addEventListener("fusing", () => {
+      if (this.firstTime) {
+        this.createSynth()
+      }
+      this.startSynth()
+    });
   },
   
+  createSynth: function() {
+    const env = new Tone.AmplitudeEnvelope({
+      attack: 0.1,
+      decay: 0.2,
+      sustain: 1.0,
+      release: 0.8
+    });
+    const osc = new Tone.Oscillator(440, "sine").toMaster().start();
+  },
+
   startSynth: function() {
-    console.log('start')
-    osc.start();
-    console.log(osc)
+
+    console.log("start");
   },
 
   togglePlaying: function() {
     if (!this.playing) {
-      console.log('start')
+      console.log("start");
       env.triggerAttack();
       this.playing = true;
-    } 
-    else {
-//       env.triggerRelease()
-//       osc.stop()
+    } else {
+      //       env.triggerRelease()
+      //       osc.stop()
+      //       this.playing = false;
+    }
+  },
 
-//       this.playing = false;
-    }  
-  },
-  
-  updateSynth: function() {
-  },
-  
-  getFrequency: function() {
-    
-  },
-  
+  updateSynth: function() {},
+
+  getFrequency: function() {},
+
   _scale: function(value, inMin, inMax, outMin, outMax) {
     return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
   },
-  
+
   _getHue: function() {
-    return Math.abs(this.el.object3D.position.x)
+    return Math.abs(this.el.object3D.position.x);
   },
-  
+
   _getSaturation: function() {
-    return Math.round(Math.abs(this.el.object3D.position.z))
+    return Math.round(Math.abs(this.el.object3D.position.z));
   },
   _getLightness: function() {
-    return Math.round(Math.abs(this.el.object3D.position.z + 50))
+    return Math.round(Math.abs(this.el.object3D.position.z + 50));
   },
-  
-  tick: function () {
+
+  tick: function() {
     //this.updateSynth()
-   
-   
 
     // `position` is a three.js Vector3.
-    const position = this.el.object3D.position
-        
+    const position = this.el.object3D.position;
+
     // function getHueMod(position) {
     //   return Math.abs(position.x)
     // }
-    
-//     function getSaturationMod(position) {
-//       return Math.round(Math.abs(position.z))
-//     }
-    
-//     function getLightnessMod(position) {
-//       return Math.round(Math.abs(position.y + 50))
-//     }
-    
-    const hslColor = `hsl(${this._getHue()}, ${100}%, ${this._getLightness()}%)`
-    
+
+    //     function getSaturationMod(position) {
+    //       return Math.round(Math.abs(position.z))
+    //     }
+
+    //     function getLightnessMod(position) {
+    //       return Math.round(Math.abs(position.y + 50))
+    //     }
+
+    const hslColor = `hsl(${this._getHue()}, ${100}%, ${this._getLightness()}%)`;
+
     //console.log(hslColor)
-    
-    document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
-    
-    const planes = document.querySelectorAll('a-plane')
-    planes.forEach(plane => plane.setAttribute('color', hslColor))
+
+    document
+      .querySelector("a-scene")
+      .setAttribute("background", `color: ${hslColor}`);
+
+    const planes = document.querySelectorAll("a-plane");
+    planes.forEach(plane => plane.setAttribute("color", hslColor));
   }
 });
-
-
 
 // if over 100
 /*
