@@ -1,15 +1,34 @@
-const osc = new Tone.OmniOscillator({frequency: 440}).toMaster()
+const osc = new Tone.OmniOscillator({frequency: 440})
+const env = new Tone.AmplitudeEnvelope({
+  attack: 2,
+  decay: 0,
+  sustain: 0,
+  release: 0.3,
+});
+osc.chain(env)
+
+env.toMaster();
 
 AFRAME.registerComponent('rotation-reader', {
   
   init: function() {
+    this.playing = false;
+    
     const toneSphere = document.querySelector('#tone-sphere')
-    toneSphere.addEventListener('fusing', () => this.startSynth())
+    toneSphere.addEventListener('fusing', () => this.togglePlaying())
   },
-  
-  startSynth: function() {
-    osc.start()
 
+  togglePlaying: function() {
+    if (!this.playing) {
+      //osc.start()
+        env.triggerAttack();
+
+    } else {
+      //osc.stop()
+      env.triggerRelease()
+    }
+    
+    this.playing = !this.playing;
   },
   
   updateSynth: function() {
