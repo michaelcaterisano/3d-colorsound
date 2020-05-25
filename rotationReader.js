@@ -1,17 +1,20 @@
-import convert from "color-convert"
-
-const osc = new Tone.OmniOscillator().toMaster()
+const osc = new Tone.OmniOscillator({frequency: 440}).toMaster()
 
 AFRAME.registerComponent('rotation-reader', {
   
   init: function() {
+    this.startSynth()
   },
   
   startSynth: function() {
+    const toneSphere = document.querySelector("#tone-sphere")
+    toneSphere.addEventListener('')
+    osc.frequency.value = this.el.object3D.position.x;
+    osc.start();
   },
   
   updateSynth: function() {
-    
+    osc.frequency.value = this.el.object3D.position.x;
   },
   
   getFrequency: function() {
@@ -19,6 +22,7 @@ AFRAME.registerComponent('rotation-reader', {
   },
   
   tick: function () {
+    this.updateSynth()
     // `this.el` is the element.
     // `object3D` is the three.js object.
 

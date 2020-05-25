@@ -8,7 +8,7 @@
     <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
     <script type="text/javascript" src="index.js"></script>
     <script type="text/javascript" src="https://unpkg.com/tone@13.8.25/build/Tone.js"></script>
-    <script type="text/javaScript" src="https://unpkg.com/color-convert/build/color-convert.js"></script>
+    <script type="text/javaScript" src="https://unpkg.com/color-convert@2.0.1/build/color-convert.js"></script>
     <script src="rotationReader.js"></script>
 
     
@@ -25,14 +25,14 @@
     <a-scene fog>
       <a-camera look-controls wasd-controls="acceleration:3000; fly:false" position="0 2 0" rotation-reader></a-camera>
       
-      <a-sphere position="0 0 100" radius="5" color="green" shadow></a-sphere>
-      <a-sphere position="0 0 -100" radius="5" color="green" shadow></a-sphere>
+<!--       <a-sphere position="0 0 100" radius="5" color="green" shadow></a-sphere> -->
+      <a-sphere id="tone-sphere" position="0 0 -100" radius="5" color="green" shadow></a-sphere>
   
-      <a-sphere position="360 0 100" radius="5" color="green" shadow></a-sphere>
+<!--       <a-sphere position="360 0 100" radius="5" color="green" shadow></a-sphere>
       <a-sphere position="360 0 -100" radius="5" color="green" shadow></a-sphere>
       <a-sphere position="-360 0 100" radius="5" color="green" shadow></a-sphere>
       <a-sphere position="-360 0 -100" radius="5" color="green" shadow></a-sphere>
- 
+  -->
 
       <a-plane position="0 0 0" rotation="-90 0 0" width="720" height="720" color="#7BC8A4"></a-plane>
 
@@ -42,7 +42,6 @@
   </body>
   
   <script>
-    const osc = new Tone.Oscillator(440, "sine").toMaster()
     
    // create oscillator
    // assign osc frequency to LAB lightness value
