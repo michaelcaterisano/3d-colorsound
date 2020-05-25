@@ -1,3 +1,5 @@
+import convert from "color-convert"
+
 const osc = new Tone.OmniOscillator().toMaster()
 
 AFRAME.registerComponent('rotation-reader', {
@@ -12,9 +14,9 @@ AFRAME.registerComponent('rotation-reader', {
     
   },
   
-  getPosition: function() {
+  getFrequency: function() {
     
-  }
+  },
   
   tick: function () {
     // `this.el` is the element.
