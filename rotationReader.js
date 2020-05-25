@@ -3,6 +3,8 @@ const osc = new Tone.OmniOscillator({frequency: 440}).toMaster()
 AFRAME.registerComponent('rotation-reader', {
   
   init: function() {
+    const toneSphere = document.querySelector('#tone-sphere')
+    toneSphere.addEventListener('fusing', () => console.log('fusing'))
   },
   
   startSynth: function() {
