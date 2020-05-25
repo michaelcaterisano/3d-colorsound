@@ -56,7 +56,7 @@ AFRAME.registerComponent('rotation-reader', {
     
     function getSaturationMod(position) {
       console.log(position.x)
-      return Math.round(Math.abs(position.x)) % 100
+      return 100 - ()
     }
     
     function getLightnessMod(position) {
@@ -72,3 +72,17 @@ AFRAME.registerComponent('rotation-reader', {
   }
 });
 
+
+
+// if over 100
+
+101 sould be 99
+
+100 - (101 - 100)
+
+
+80 should be 80
+
+100 - ()
+
+201 sould be 99nb
