@@ -12,50 +12,51 @@ AFRAME.registerComponent('rotation-reader', {
     // `position` is a three.js Vector3.
     const position = this.el.object3D.position
     
-    function getHue(position) {
-      const x = position.x
-      if (x > 360) {
-        return 360
-      } else if (x < 0) {
-        const absX = Math.abs(x)
-        return absX > 360 ? 360 : absX
-      } else {
-        return x
-      }
-    }
+//     function getHue(position) {
+//       const x = position.x
+//       if (x > 360) {
+//         return 360
+//       } else if (x < 0) {
+//         const absX = Math.abs(x)
+//         return absX > 360 ? 360 : absX
+//       } else {
+//         return x
+//       }
+//     }
     
-    function getSaturation(position) {
-      const z = Math.round(position.z)
-      let result = 0
-      if (z > 100) {
-        result = 100 - (100 - Math.abs(z))
-      } else if (z < 0) {
-        result = 100 - (100 -Math.abs(z))
-      }else {
-        result = z
-      }
-      return result > 100 ? 100 : result;
-    }
+//     function getSaturation(position) {
+//       const z = Math.round(position.z)
+//       let result = 0
+//       if (z > 100) {
+//         result = 100 - (100 - Math.abs(z))
+//       } else if (z < 0) {
+//         result = 100 - (100 -Math.abs(z))
+//       }else {
+//         result = z
+//       }
+//       return result > 100 ? 100 : result;
+//     }
     
-    function getLightness(position) {
-      const y = Math.round(position.y + 50)
-      if (y > 100) {
-        return 100
-      } else if (y < 0) {
-        return 0
-      } else {
-        return y
-      }
-    }
+//     function getLightness(position) {
+//       const y = Math.round(position.y + 50)
+//       if (y > 100) {
+//         return 100
+//       } else if (y < 0) {
+//         return 0
+//       } else {
+//         return y
+//       }
+//     }
     
     
     
     function getHueMod(position) {
-      return Math.abs(position.x)
+      return Math.abs(position.z)
     }
     
     function getSaturationMod(position) {
-      return Math.round(Math.abs(position.z)) % 100
+      console.log(position.x)
+      return Math.round(Math.abs(position.x)) % 100
     }
     
     function getLightnessMod(position) {
