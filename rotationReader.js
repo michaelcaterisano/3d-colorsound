@@ -1,11 +1,12 @@
-const osc = new Tone.OmniOscillator({frequency: 440}).toMaster()
 const env = new Tone.AmplitudeEnvelope({
-  attack: .3,
-  decay: 0,
-  sustain: 0,
-  release: 0.5,
-})
+  "attack": 0.1,
+	"decay": 0.2,
+	"sustain": 1.0,
+	"release": 0.8
+}).toMaster()
+const osc = new Tone.Oscillator({frequency: 440}).connect(env).start()
 
+env.triggerAttackRelease("8t")
 
 AFRAME.registerComponent('rotation-reader', {
   
@@ -13,7 +14,7 @@ AFRAME.registerComponent('rotation-reader', {
     this.playing = false;
     
     const toneSphere = document.querySelector('#tone-sphere')
-    toneSphere.addEventListener('fusing', () => this.startSynth())
+    //toneSphere.addEventListener('fusing', () => this.togglePlaying())
   },
   
   startSynth: function() {
@@ -25,15 +26,14 @@ AFRAME.registerComponent('rotation-reader', {
   togglePlaying: function() {
     if (!this.playing) {
       console.log('start')
-      osc.start()
       env.triggerAttack();
       this.playing = true;
     } 
     else {
-      env.triggerRelease()
-      osc.stop()
+//       env.triggerRelease()
+//       osc.stop()
 
-      this.playing = false;
+//       this.playing = false;
     }  
   },
   
@@ -81,7 +81,7 @@ AFRAME.registerComponent('rotation-reader', {
     
     const hslColor = `hsl(${this._getHue()}, ${100}%, ${this._getLightness()}%)`
     
-    console.log(hslColor)
+    //console.log(hslColor)
     
     document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
     
