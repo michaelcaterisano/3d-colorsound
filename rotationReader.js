@@ -3,10 +3,9 @@ const env = new Tone.AmplitudeEnvelope({
 	"decay": 0.2,
 	"sustain": 1.0,
 	"release": 0.8
-}).toMaster()
-const osc = new Tone.Oscillator({frequency: 440}).connect(env).start()
+})
+const osc = new Tone.Oscillator(440, "sine").toMaster().start()
 
-env.triggerAttackRelease("8t")
 
 AFRAME.registerComponent('rotation-reader', {
   
