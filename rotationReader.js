@@ -2,14 +2,20 @@
 
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
+    this.synth = null;
     this.playing = false;
+    this.firstTime = true;
 
     const toneSphere = document.querySelector("#tone-sphere");
     toneSphere.addEventListener("fusing", () => {
       if (this.firstTime) {
         this.createSynth()
+        this.firstTime = false;
       }
-      this.startSynth()
+      
+      if (!this.playing) {
+        this.synth.start()
+      }
     });
   },
   
@@ -20,11 +26,12 @@ AFRAME.registerComponent("rotation-reader", {
       sustain: 1.0,
       release: 0.8
     });
-    const osc = new Tone.Oscillator(440, "sine").toMaster().start();
+    this.synth = new Tone.Oscillator(440, "sine").toMaster()
   },
 
   startSynth: function() {
-
+    this.synth.start();
+    this.playing = true;
     console.log("start");
   },
 
