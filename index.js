@@ -62,12 +62,15 @@ AFRAME.registerComponent('rotation-reader', {
       return Math.round(Math.abs(position.y + 50))
     }
     
-    const hslColor = `hsl(${getHueMod(position)}, ${getSaturationMod(position)}%, ${getLightnessMod(position)}%)`
+    const hslColor = `hsl(${getHueMod(position)}, ${100}%, ${getLightnessMod(position)}%)`
     
     console.log(hslColor)
     
     document.querySelector('a-scene').setAttribute('background', `color: ${hslColor}`)
-    document.querySelector('a-plane').setAttribute('color', hslColor)
+    
+    
+    const planes = document.querySelectorAll('a-plane')
+    planes.forEach(plane => plane.setAttribute('color', hslColor))
   }
 });
 
