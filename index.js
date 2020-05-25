@@ -51,16 +51,15 @@ AFRAME.registerComponent('rotation-reader', {
     
     
     function getHueMod(position) {
-      return Math.abs(position.z)
+      return Math.abs(position.x)
     }
     
     function getSaturationMod(position) {
-      console.log(position.x)
-      return 100 - ()
+      return Math.round(Math.abs(position.z))
     }
     
     function getLightnessMod(position) {
-      return Math.round(Math.abs(position.y + 50)) % 100
+      return Math.round(Math.abs(position.y + 50))
     }
     
     const hslColor = `hsl(${getHueMod(position)}, ${getSaturationMod(position)}%, ${getLightnessMod(position)}%)`
@@ -75,7 +74,7 @@ AFRAME.registerComponent('rotation-reader', {
 
 
 // if over 100
-
+/*
 101 should be 99
 
 100 - (101 % 100)
@@ -84,3 +83,5 @@ AFRAME.registerComponent('rotation-reader', {
 80 should be 80
 
 100 - (100 % 80)
+
+*/
