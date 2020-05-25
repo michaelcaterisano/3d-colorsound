@@ -1,14 +1,20 @@
-const osc = new Tone.Synth()
+const osc = new Tone.OmniOscillator().toMaster()
 
 AFRAME.registerComponent('rotation-reader', {
   
   init: function() {
-   this.test()
   },
   
   startSynth: function() {
-    console.log("called test")
   },
+  
+  updateSynth: function() {
+    
+  },
+  
+  getPosition: function() {
+    
+  }
   
   tick: function () {
     // `this.el` is the element.
