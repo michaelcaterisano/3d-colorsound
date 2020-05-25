@@ -18,11 +18,7 @@
 
   </head>
   <body>
-    <div id="loading">
-      <button>
-        "start"
-      </button>
-    </div>
+    
  
     <a-scene fog>
       <a-entity camera look-controls wasd-controls="acceleration:3000; fly:false" position="0 2 0" rotation-reader></a-entity>
@@ -44,7 +40,7 @@
   </body>
   
   <script>
-    const osc = new Tone.Oscillator(440, "sine").toMaster().start();
+    const osc = new Tone.Oscillator(440, "sine").toMaster()
     
    // create oscillator
    // assign osc frequency to LAB lightness value
