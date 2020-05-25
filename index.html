@@ -6,7 +6,8 @@
     <meta name="description" content="Hello, WebVR! • A-Frame">
     <link rel="stylesheet" src="main.css">
     <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
-    <script src="index.js"></script>
+    <script type="text/javascript" src="index.js"></script>
+    <script src="rotationReader.js"></script>
     <script type="text/javascript" src="https://unpkg.com/tone@13.8.25/build/Tone.js"></script>
     
 
@@ -43,7 +44,7 @@
   </body>
   
   <script>
-    const osc = nnew Tone.Oscillator(440, "sine").toMaster().start();
+    const osc = new Tone.Oscillator(440, "sine").toMaster().start();
     
    // create oscillator
    // assign osc frequency to LAB lightness value
