@@ -76,13 +76,15 @@ AFRAME.registerComponent('rotation-reader', {
 
 // if over 100
 
-101 sould be 99
+101 should be 99
 
-100 - (101 - 100)
+100 - (101 % 100)
 
 
 80 should be 80
 
-100 - ()
+100 - (100 % 80)
 
 201 sould be 99nb
+
+100 - 
