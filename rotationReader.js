@@ -90,9 +90,15 @@ AFRAME.registerComponent("rotation-reader", {
 
   setScene: function(color) {
     const scene = document.querySelector("a-scene");
+    console.log(color);
 
-    scene.setAttribute("environment", "skyColor: red;"");
-    //scene.setAttribute("background", `color: ${color}`);
+    const testColor = "rgb(50, 100, 100)";
+
+    scene.setAttribute(
+      "environment",
+      `skyType: gradient; skyColor: ${color};`
+    );
+    console.log(scene)
   },
 
   tick: function() {
@@ -109,8 +115,6 @@ AFRAME.registerComponent("rotation-reader", {
     const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
 
-    this.setScene(rgbString);
-
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslString));
 
@@ -120,6 +124,8 @@ AFRAME.registerComponent("rotation-reader", {
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
       this.crossFade.fade.value = this.getCrossFade();
+      this.setScene(rgbString);
+
       this.log();
       console.log(rgbString);
     }
