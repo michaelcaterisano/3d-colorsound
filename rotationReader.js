@@ -2,9 +2,8 @@
 
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
-    console.log(convertHSLtoRGB([0, 100, 50]))
 
-    this.synth = null;
+    this.osc = null;
     this.playing = false;
     this.firstTime = true;
 
@@ -16,7 +15,7 @@ AFRAME.registerComponent("rotation-reader", {
       }
       
       if (!this.playing) {
-        this.synth.start()
+        this.osc.start()
       }
     });
   },
@@ -28,11 +27,11 @@ AFRAME.registerComponent("rotation-reader", {
       sustain: 1.0,
       release: 0.8
     });
-    this.synth = new Tone.Oscillator(440, "sine").toMaster()
+    this.osc = new Tone.Oscillator().toMaster()
   },
 
   startSynth: function() {
-    this.synth.start();
+    this.osc.start();
     this.playing = true;
     console.log("start");
   },
@@ -51,7 +50,13 @@ AFRAME.registerComponent("rotation-reader", {
 
   updateSynth: function() {},
 
-  getFrequency: function() {},
+  getFrequency: function() {
+    const hue = this._getHue();
+    const saturation = this._getSaturation();
+    const lightness = this._getLightness();
+    const lab = convertHSLtoLAB([hue, saturation, lightness])
+    const frequency = const frequency = Math.pow(lab[0], 1.45) + 50;
+  },
 
   _scale: function(value, inMin, inMax, outMin, outMax) {
     return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
