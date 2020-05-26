@@ -14,9 +14,7 @@ AFRAME.registerComponent("rotation-reader", {
         this.firstTime = false;
       }
       
-      if (!this.playing) {
-        this.osc.start()
-      }
+      
     });
   },
   
@@ -27,12 +25,15 @@ AFRAME.registerComponent("rotation-reader", {
       sustain: 1.0,
       release: 0.8
     });
-    this.osc = new Tone.Oscillator().toMaster()
+    this.osc = new Tone.OmniOscillator().toMaster()
   },
 
   startSynth: function() {
-    this.osc.frequency.value = this.getFrequency();
-    this.osc.start();
+    console.log("start")
+    //this.osc.start();
+    // this.osc.frequency.value = 100;
+    // console.log(this.osc.frequency)
+
     this.playing = true;
     console.log("start");
   },
@@ -103,8 +104,10 @@ AFRAME.registerComponent("rotation-reader", {
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslColor));
     
- 
-    
+    if (this.playing) {
+      this.osc.frequency.value = 100
+      console.log(this.osc.frequency)
+    }
   },
   
 
