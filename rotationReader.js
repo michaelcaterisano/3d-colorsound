@@ -18,18 +18,20 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createSynth: function() {
-    // const env = new Tone.AmplitudeEnvelope({
-    //   attack: 0.1,
-    //   decay: 0.2,
-    //   sustain: 1.0,
-    //   release: 0.8
-    // });
+    const env = new Tone.AmplitudeEnvelope({
+      attack: 0.1,
+      decay: 0.2,
+      sustain: 1.0,
+      release: 0.8
+    });
     this.osc = new Tone.OmniOscillator();
+    this.osc2 = new Tone.OmniOscillator();
     this.noise = new Tone.Noise({ type: "brown" });
     this.crossFade = new Tone.CrossFade(this.getCrossFade());
 
     this.oscVolume = new Tone.Volume(-10);
     this.osc.chain(this.oscVolume);
+    this.osc2.chain(this.oscVolume);
 
     this.noiseVolume = new Tone.Volume(-30);
     this.noise.chain(this.noiseVolume);
@@ -41,10 +43,12 @@ AFRAME.registerComponent("rotation-reader", {
 
   startSynth: function() {
     this.osc.start();
+    this.osc2.start();
     this.noise.start();
 
     this.frequency = this.getFrequency();
     this.osc.frequency.value = this.frequency;
+    this.osc2.frequency.value = this.frequency * (2/3);
 
     this.playing = true;
   },
@@ -84,11 +88,10 @@ AFRAME.registerComponent("rotation-reader", {
   _getSaturation: function() {
     const x = this.el.object3D.position.x;
     const z = this.el.object3D.position.z;
-    const distanceFromCenter = this.distance(0, x, 0, z)
-    console.log("distance " + distanceFromCenter)
-    
-    const saturation =
-      100 - Math.round(Math.abs(distanceFromCenter) / 3.6);
+    const distanceFromCenter = this.distance(0, x, 0, z);
+    console.log("distance " + distanceFromCenter);
+
+    const saturation = 100 - Math.round(Math.abs(distanceFromCenter) / 3.6);
     return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function() {
@@ -130,6 +133,7 @@ AFRAME.registerComponent("rotation-reader", {
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
+      this.osc2.frequency.value = this.frequency * (2/3);
       this.crossFade.fade.value = this.getCrossFade();
       this.setScene(rgbString);
       this.log();
