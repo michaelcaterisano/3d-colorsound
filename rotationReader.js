@@ -31,6 +31,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   startSynth: function() {
+    this.osc.frequency.value = this.getFrequency();
     this.osc.start();
     this.playing = true;
     console.log("start");
@@ -55,7 +56,7 @@ AFRAME.registerComponent("rotation-reader", {
     const saturation = this._getSaturation();
     const lightness = this._getLightness();
     const lab = convertHSLtoLAB([hue, saturation, lightness])
-    const frequency = const frequency = Math.pow(lab[0], 1.45) + 50;
+    const frequency = Math.pow(lab[0], 1.45) + 50;
   },
 
   _scale: function(value, inMin, inMax, outMin, outMax) {
@@ -101,7 +102,12 @@ AFRAME.registerComponent("rotation-reader", {
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslColor));
-  }
+    
+ 
+    
+  },
+  
+
 });
 
 // if over 100
