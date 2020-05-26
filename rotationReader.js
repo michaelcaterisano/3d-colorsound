@@ -107,7 +107,8 @@ AFRAME.registerComponent("rotation-reader", {
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslColor));
     
-    const cylinders = document.querySelect
+    const cylinders = document.querySelectorAll("a-cylinder")
+    cylinders.forEach(cylinder => cylinder.setAttribute("color", hslColor))
     
     if (this.playing) {
       this.osc.frequency.value = this.getFrequency();
