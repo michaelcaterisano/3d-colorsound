@@ -95,13 +95,14 @@ AFRAME.registerComponent("rotation-reader", {
       lightness: 50
     };
     const { hue, saturation, lightness } = this.color;
-    const rgb = convertHSLto
+    const rgb = convertHSLtoRGB([hue, saturation, lightness])
+    const rgbString = `rgb(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])})`
     const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
 
-    // document
-    //   .querySelector("a-scene")
-    //   .setAttribute("environment", `skyType: gradient; skyColor: ${'hsl(50, 100, 50)'}; ground: none`);
+    document
+      .querySelector("a-scene")
+      .setAttribute("environment", `preset: forest; skyType: color; skyColor: ${rgbString}; ground: none`);
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslString));
