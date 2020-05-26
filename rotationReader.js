@@ -24,17 +24,25 @@ AFRAME.registerComponent("rotation-reader", {
     //   sustain: 1.0,
     //   release: 0.8
     // });
-    this.osc = new Tone.OmniOscillator()
-    this.noise = new Tone.Noise("brown")
+    this.osc = new Tone.OmniOscillator();
+    this.noise = new Tone.Noise({type: "brown"});
     this.crossFade = new Tone.CrossFade(this.getCrossFade());
     
-    this.osc.connect(this.crossFade, 0, 0);
-    this.noise.connect(this.crossFade, 0, 1)
+    this.oscVolume = new Tone.Volume(-3);
+    this.osc.chain(this.oscVolume)
+    
+    
+    this.noiseVolume = new Tone.Volume(-10)
+    this.noise.chain(this.noiseVolume)
+
+    this.oscVolume.connect(this.crossFade, 0, 0);
+    this.noiseVolume.connect(this.crossFade, 0, 1);
     this.crossFade.toMaster();
   },
 
   startSynth: function() {
     this.osc.start();
+    this.noise.start()
 
     this.frequency = this.getFrequency();
     this.osc.frequency.value = this.frequency;
@@ -43,20 +51,24 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   log: function() {
-    console.log(`COLOR: ${JSON.stringify(this.color)} | FREQ: ${this.frequency} | LAB: ${this.LABlightness} | CF: ${this.crossFade.fade}`);
+    console.log(
+      `COLOR: ${JSON.stringify(this.color)} | FREQ: ${this.frequency} | LAB: ${
+        this.LABlightness
+      } | CF: ${this.crossFade.fade.value}`
+    );
   },
 
   getFrequency: function() {
-    const {hue, saturation, lightness} = this.color;
+    const { hue, saturation, lightness } = this.color;
     const lab = convertHSLtoLAB([hue, saturation, lightness]);
-    this.LABlightness = lab[0]
-    const frequency = this._scale(this.LABlightness, 30, 90, 200, 700)
+    this.LABlightness = lab[0];
+    const frequency = this._scale(this.LABlightness, 30, 90, 200, 700);
     return frequency;
   },
-  
+
   getCrossFade: function() {
-    const {saturation} = this.color;
-    const crossFadeValue = this._scale(saturation, 0, 100, 0, 1)
+    const { saturation } = this.color;
+    const crossFadeValue = 1 - this._scale(saturation, 0, 100, 0, 1);
     return crossFadeValue;
   },
 
@@ -69,18 +81,22 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getSaturation: function() {
-    return Math.round(Math.abs(this.el.object3D.position.z) / 3);
+    const saturation =  100 - Math.round(Math.abs(this.el.object3D.position.z) / 3);
+    return saturation < 0 ? 
   },
   _getLightness: function() {
     return Math.round(Math.abs(this.el.object3D.position.z + 50));
   },
 
   tick: function() {
-    this.color = {hue: this._getHue(), saturation: this._getSaturation(), lightness: 50}
-    const {hue, saturation, lightness} = this.color
+    this.color = {
+      hue: this._getHue(),
+      saturation: this._getSaturation(),
+      lightness: 50
+    };
+    const { hue, saturation, lightness } = this.color;
     const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
-    
 
     document
       .querySelector("a-scene")
@@ -95,9 +111,8 @@ AFRAME.registerComponent("rotation-reader", {
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
       this.crossFade.fade.value = this.getCrossFade();
+      this.log();
     }
-    
-    this.log();
   }
 });
 
