@@ -91,7 +91,7 @@ AFRAME.registerComponent("rotation-reader", {
   setScene: function(color) {
     const scene = document.querySelector("a-scene");
 
-    scene.setAttribute("environment", `preset: forest; skyColor: ${color};`);
+    scene.setAttribute("environment", "skyColor: red;"");
     //scene.setAttribute("background", `color: ${color}`);
   },
 
