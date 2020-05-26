@@ -8,7 +8,7 @@ function convertHSLtoLAB(hsl) {
 //-----------------------------------------------
 
 function convertRGBtoLAB(rgb) {
-	const xyz = (rgb);
+	const xyz = convertRGBtoXYZ(rgb);
 	let x = xyz[0];
 	let y = xyz[1];
 	let z = xyz[2];

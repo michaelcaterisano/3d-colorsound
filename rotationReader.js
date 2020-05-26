@@ -44,7 +44,7 @@ AFRAME.registerComponent("rotation-reader", {
     const hsl = this.color;
     const lab = convertHSLtoLAB([hsl[0], hsl[1], hsl[2]]);
     this.LABlightness = lab[0]
-    const frequency = Math.pow(lab[0], 1.1);
+    const frequency = this._scale(this.LABlightness, 30, 90, 200, 700)
     return frequency;
   },
 
@@ -57,14 +57,14 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getSaturation: function() {
-    return Math.round(Math.abs(this.el.object3D.position.z));
+    return Math.round(Math.abs(this.el.object3D.position.z) / 3);
   },
   _getLightness: function() {
     return Math.round(Math.abs(this.el.object3D.position.z + 50));
   },
 
   tick: function() {
-    this.color = [this._getHue(), 100, 50]
+    this.color = [this._getHue(), this._getSaturation(), 50]
     const hslString = `hsl(${this.color[0]}, ${this.color[1]}%, ${this.color[2]}%)`;
     this.frequency = this.getFrequency();
 
