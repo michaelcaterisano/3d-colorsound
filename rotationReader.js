@@ -85,27 +85,20 @@ AFRAME.registerComponent("rotation-reader", {
     return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function() {
-    return Math.round(Math.abs(this.el.object3D.position.z + 50));
+    return Math.round(this.el.object3D.position.z + 50));
   },
 
   setScene: function(color) {
     const scene = document.querySelector("a-scene");
-    console.log(color);
 
-    const testColor = "rgb(50, 100, 100)";
-
-    scene.setAttribute(
-      "background",
-      `color: ${color};`
-    );
-    console.log(scene)
+    scene.setAttribute("background", `color: ${color};`);
   },
 
   tick: function() {
     this.color = {
       hue: this._getHue(),
       saturation: this._getSaturation(),
-      lightness: 50
+      lightness: this._getLightness()
     };
     const { hue, saturation, lightness } = this.color;
     const rgb = convertHSLtoRGB([hue, saturation, lightness]);
@@ -125,9 +118,8 @@ AFRAME.registerComponent("rotation-reader", {
       this.osc.frequency.value = this.frequency;
       this.crossFade.fade.value = this.getCrossFade();
       this.setScene(rgbString);
-
       this.log();
-      console.log(rgbString);
+
     }
   }
 });
