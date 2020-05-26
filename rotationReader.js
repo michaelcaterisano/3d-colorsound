@@ -82,7 +82,7 @@ AFRAME.registerComponent("rotation-reader", {
 
   _getSaturation: function() {
     const saturation =  100 - Math.round(Math.abs(this.el.object3D.position.z) / 3);
-    return saturation < 0 ? 
+    return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function() {
     return Math.round(Math.abs(this.el.object3D.position.z + 50));
