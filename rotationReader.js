@@ -6,19 +6,17 @@ AFRAME.registerComponent("rotation-reader", {
     this.osc = null;
     this.playing = false;
     this.firstTime = true;
+    
+    this.createSynth()
 
     const toneSphere = document.querySelector("#tone-sphere");
     toneSphere.addEventListener("fusing", () => {
-      if (this.firstTime) {
-        this.createSynth()
-        this.firstTime = false;
-      }
-      
-      
+      this.startSynth();
     });
   },
   
   createSynth: function() {
+    console.log("create synth")
     const env = new Tone.AmplitudeEnvelope({
       attack: 0.1,
       decay: 0.2,
@@ -30,8 +28,11 @@ AFRAME.registerComponent("rotation-reader", {
 
   startSynth: function() {
     console.log("start")
-    //this.osc.start();
-    // this.osc.frequency.value = 100;
+    this.osc.start();
+    
+    const frequency = this.getFrequency();
+    console.log(frequency)
+    this.osc.frequency.value = frequency;
     // console.log(this.osc.frequency)
 
     this.playing = true;
@@ -57,7 +58,9 @@ AFRAME.registerComponent("rotation-reader", {
     const saturation = this._getSaturation();
     const lightness = this._getLightness();
     const lab = convertHSLtoLAB([hue, saturation, lightness])
-    const frequency = Math.pow(lab[0], 1.45) + 50;
+    const frequency = Math.pow(lab[0], 1.3)
+    console.log(frequency)
+    return frequency;
   },
 
   _scale: function(value, inMin, inMax, outMin, outMax) {
@@ -105,8 +108,7 @@ AFRAME.registerComponent("rotation-reader", {
     planes.forEach(plane => plane.setAttribute("color", hslColor));
     
     if (this.playing) {
-      this.osc.frequency.value = 100
-      console.log(this.osc.frequency)
+      this.osc.frequency.value = this.getFrequency();
     }
   },
   
