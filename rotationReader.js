@@ -88,6 +88,8 @@ AFRAME.registerComponent("rotation-reader", {
     const lightness = Math.round(this.el.object3D.position.y + 50);
     return lightness < 0 ? 0 : lightness;
   },
+  
+  distance: 
 
   setScene: function(color) {
     const scene = document.querySelector("a-scene");
