@@ -61,7 +61,7 @@ AFRAME.registerComponent("rotation-reader", {
     const { hue, saturation, lightness } = this.color;
     const lab = convertHSLtoLAB([hue, saturation, lightness]);
     this.LABlightness = lab[0];
-    const frequency = this._scale(this.LABlightness, 30, 90, 200, 700);
+    const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
     return frequency;
   },
 
@@ -91,8 +91,10 @@ AFRAME.registerComponent("rotation-reader", {
 
   setScene: function(color) {
     const scene = document.querySelector("a-scene");
+    const mainLight = document.querySelector("#mainLight")
 
     scene.setAttribute("background", `color: ${color};`);
+    mainLight.setAttribute("light", `color: ${color}`)
   },
 
   tick: function() {

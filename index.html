@@ -18,13 +18,17 @@
   </head>
   <body>
     <a-scene>
-      
+      <a-entity id="mainLight" light="type: ambient; color: #BBB"></a-entity>
+
       <a-assets>
-  <!-- ... -->
-  <img id="groundTexture" src="https://cdn.aframe.io/a-painter/images/floor.jpg">
-  <!-- ... -->
-</a-assets>
-      
+        <!-- ... -->
+        <img
+          id="groundTexture"
+          src="https://cdn.aframe.io/a-painter/images/floor.jpg"
+        />
+        <!-- ... -->
+      </a-assets>
+
       <a-camera
         look-controls
         wasd-controls="acceleration:2000; fly:true"
@@ -48,16 +52,16 @@
         color="blue"
         shadow
       ></a-sphere>
-      
-       <a-sphere
+
+      <a-sphere
         id="tone-sphere"
         position="10 100 -50"
         radius="5"
         color="blue"
         shadow
       ></a-sphere>
-      
-           <a-sphere
+
+      <a-sphere
         id="tone-sphere"
         position="360 0 50"
         radius="5"
@@ -65,18 +69,18 @@
         shadow
       ></a-sphere>
 
-
       <!--       <a-sphere position="360 0 100" radius="30" color="green" shadow></a-sphere>
       <a-sphere position="360 0 -100" radius="30" color="green" shadow></a-sphere>
       <a-sphere position="-360 0 100" radius="30" color="green" shadow></a-sphere>
       <a-sphere position="-360 0 -100" radius="30" color="green" shadow></a-sphere> -->
 
-            <a-plane
+      <a-plane
         position="0 0 0"
         rotation="-90 0 0"
         width="720"
         height="720"
         color="#7BC8A4"
+        src="#groundTexture"
       ></a-plane>
     </a-scene>
   </body>
