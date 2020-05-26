@@ -75,9 +75,9 @@ AFRAME.registerComponent("rotation-reader", {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = sign * Math.floor(Math.random() * 740) + 720;
-      const y = sign * Math.floor(Math.random() * 0);
-      const z = sign *Math.floor(Math.random() * 740);
+      const x = Math.floor(Math.random() * 740) - 360;
+      const y = sign * Math.floor(Math.random() * 360);
+      const z = Math.floor(Math.random() * 740) - 360;
       console.log([x,y,z])
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
