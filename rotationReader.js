@@ -19,9 +19,8 @@ AFRAME.registerComponent("rotation-reader", {
         this.startSynth();
       }
     });
-    
-            this.createBalls();
 
+    this.createBalls();
   },
 
   createSynth: function() {
@@ -77,8 +76,8 @@ AFRAME.registerComponent("rotation-reader", {
       const sign = Math.random() < 0.5 ? -1 : 1;
       const x = sign * Math.floor(Math.random() * 740) + 720;
       const y = sign * Math.floor(Math.random() * 0);
-      const z = sign *Math.floor(Math.random() * 740);
-      console.log([x,y,z])
+      const z = sign * Math.floor(Math.random() * 740);
+      console.log([x, y, z]);
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
@@ -86,7 +85,6 @@ AFRAME.registerComponent("rotation-reader", {
         x,
         z
       )}%, ${this._getLightness()}%)`;
-      
 
       ball.setAttribute("radius", 5);
       ball.setAttribute("color", ballColor);
@@ -99,7 +97,7 @@ AFRAME.registerComponent("rotation-reader", {
     const lab = convertHSLtoLAB([hue, saturation, lightness]); // turn off lightness with int
     this.LABlightness = lab[0];
     const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
-    return frequency;
+    return Math.pow(this.LABlightness, 1.5);
   },
 
   getCrossFade: function() {
@@ -170,7 +168,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene(rgbString);
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1)}; fly:true`
       );
 
       if (!this.ballsCreated) {
