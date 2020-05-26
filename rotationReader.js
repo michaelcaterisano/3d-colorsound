@@ -95,18 +95,19 @@ AFRAME.registerComponent("rotation-reader", {
       lightness: 50
     };
     const { hue, saturation, lightness } = this.color;
+    const rgb = convertHSLto
     const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
 
-    document
-      .querySelector("a-scene")
-      .setAttribute("environment", `skyColor: ${hslString}`);
+    // document
+    //   .querySelector("a-scene")
+    //   .setAttribute("environment", `skyType: gradient; skyColor: ${'hsl(50, 100, 50)'}; ground: none`);
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslString));
 
-    const cylinders = document.querySelectorAll("a-cylinder");
-    cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
+//     const cylinders = document.querySelectorAll("a-cylinder");
+//     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
