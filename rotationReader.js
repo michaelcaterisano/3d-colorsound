@@ -7,6 +7,8 @@ AFRAME.registerComponent("rotation-reader", {
     this.frequency = null;
     this.LABlightness = null;
 
+    this.camera = document.querySelector("a-camera");
+
     const toneSphere = document.querySelector("#tone-sphere");
 
     toneSphere.addEventListener("fusing", () => {
@@ -48,7 +50,7 @@ AFRAME.registerComponent("rotation-reader", {
 
     this.frequency = this.getFrequency();
     this.osc.frequency.value = this.frequency;
-    this.osc2.frequency.value = this.frequency * (2/3);
+    this.osc2.frequency.value = this.frequency * (2 / 3);
 
     this.playing = true;
   },
@@ -133,9 +135,13 @@ AFRAME.registerComponent("rotation-reader", {
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
-      this.osc2.frequency.value = this.frequency * (2/3);
+      this.osc2.frequency.value = this.frequency * (2 / 3);
       this.crossFade.fade.value = this.getCrossFade();
       this.setScene(rgbString);
+      // this.camera.setAttribute(
+      //   "wasd-controls",
+      //   `acceleration:${Math.pow(this.frequency, 1.4)}; fly:false`
+      // );
       this.log();
     }
   }
