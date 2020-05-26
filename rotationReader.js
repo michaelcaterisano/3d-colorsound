@@ -7,6 +7,7 @@ AFRAME.registerComponent("rotation-reader", {
     this.hslString = "";
     this.frequency = null;
     this.LABlightness = null;
+    this.ballsCreated = false;
 
     this.camera = document.querySelector("a-camera");
 
@@ -70,14 +71,19 @@ AFRAME.registerComponent("rotation-reader", {
     for (let i = 0; i < 10; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
-      const position = `${Math.floor(Math.random() * 360)}, ${-Math.floor(
-        Math.random() * 360
-      ) + 1}, ${Math.floor(Math.random() * 360)}`;
-      console.log(position);
+      const x = Math.floor(Math.random() * 360);
+      const y = -Math.floor(Math.random() * 360) + 1;
+      const z = Math.floor(Math.random() * 360);
+      const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
+      const ballColor = `hsl(${this._getHue(x)}, ${this._getSaturation(
+        x,
+        z
+      )}, ${this._getLightness()})`;
+
       ball.setAttribute("radius", 5);
-      ball.setAttribute("color", this.hslString);
+      ball.setAttribute("color");
       scene.appendChild(ball);
       console.log(ball);
     }
@@ -101,13 +107,11 @@ AFRAME.registerComponent("rotation-reader", {
     return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
   },
 
-  _getHue: function() {
-    return Math.abs(this.el.object3D.position.x);
+  _getHue: function(position) {
+    return Math.abs(position);
   },
 
-  _getSaturation: function() {
-    const x = this.el.object3D.position.x;
-    const z = this.el.object3D.position.z;
+  _getSaturation: function(x, z) {
     const distanceFromCenter = this.distance(0, x, 0, z);
     console.log("distance " + distanceFromCenter);
 
@@ -134,8 +138,11 @@ AFRAME.registerComponent("rotation-reader", {
 
   tick: function() {
     this.color = {
-      hue: this._getHue(),
-      saturation: this._getSaturation(),
+      hue: this._getHue(this.el.object3D.position.x),
+      saturation: this._getSaturation(
+        this.el.object3D.position.x,
+        this.el.object3D.position.z
+      ),
       lightness: this._getLightness()
     };
     const { hue, saturation, lightness } = this.color;
@@ -161,7 +168,11 @@ AFRAME.registerComponent("rotation-reader", {
         "wasd-controls",
         `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
       );
-      this.createBalls();
+
+      if (!this.ballsCreated) {
+        this.createBalls();
+        this.ballsCreated = true;
+      }
 
       //this.log();
     }
