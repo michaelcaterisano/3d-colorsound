@@ -75,9 +75,10 @@ AFRAME.registerComponent("rotation-reader", {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = sign * Math.floor(Math.random() * 740);
-      const y = - Math.floor(Math.random() * 720);
+      const x = sign * Math.floor(Math.random() * 740) + 720;
+      const y = sign * Math.floor(Math.random() * 0);
       const z = sign *Math.floor(Math.random() * 740);
+      console.log([x,y,z])
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
@@ -86,12 +87,10 @@ AFRAME.registerComponent("rotation-reader", {
         z
       )}%, ${this._getLightness()}%)`;
       
-      console.log(ballColor)
 
       ball.setAttribute("radius", 5);
       ball.setAttribute("color", ballColor);
       scene.appendChild(ball);
-      console.log(ball);
     }
   },
 
@@ -119,7 +118,6 @@ AFRAME.registerComponent("rotation-reader", {
 
   _getSaturation: function(x, z) {
     const distanceFromCenter = this.distance(0, x, 0, z);
-    console.log("distance " + distanceFromCenter);
 
     const saturation = 100 - Math.round(Math.abs(distanceFromCenter) / 3.6);
     return saturation < 0 ? 0 : saturation;
