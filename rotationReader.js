@@ -11,7 +11,11 @@ AFRAME.registerComponent("rotation-reader", {
 
     const toneSphere = document.querySelector("#tone-sphere");
     toneSphere.addEventListener("fusing", () => {
+      if (!this.playing) {
+      this.createSynth();
       this.startSynth();
+      }
+     
     });
   },
   

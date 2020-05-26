@@ -1,46 +1,57 @@
-      100" radius="50      <a-sphere id="tone-sphere" position="5 0 10<!DOCTYPE html>
 <html>
   <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8" />
     <title>3D ColorSpace</title>
-    <meta name="description" content="Hello, WebVR! • A-Frame">
-    <link rel="stylesheet" src="main.css">
+    <meta name="description" content="Hello, WebVR! • A-Frame" />
+    <link rel="stylesheet" src="main.css" />
     <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
-    <script type="text/javascript" src="https://unpkg.com/tone@13.8.25/build/Tone.js"></script>
     <script type="text/javascript" src="convert.js"></script>
+    <script
+      type="text/javascript"
+      src="https://unpkg.com/tone@13.8.25/build/Tone.js"
+    ></script>
+
     <script src="rotationReader.js"></script>
   </head>
   <body>
-    
- 
     <a-scene fog>
-      <a-camera look-controls wasd-controls="acceleration:1500; fly:false" position="0 2 0" rotation-reader>
-        <a-entity cursor="fuse: true; fuseTimeout: 50"
-            position="0 0 -1"
-            geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
-            material="color: bl
-<!--       <a-sphere position="0 0 100"<a-sphere id="tone-sphere" position="5 0 10radius="5" color="green" shadow></a-sphere> -->
-<a-sphere id="tone-sphere" position="5 0 10" radius="5" color="green" shadow></a-sphere>
-reen" shadow></a-sphere> -->
-      <a-sphere id="tone-sphere" position="10 0 -100" radius="50" color="green" shadow></a-sphere>
-     
-  
-      <a-cylinder position="360 0 100" radius="10" color="green" height="5000" shadow></a-cylinder>
-      <a-cylinder position="360 0 -100" radius="10" color="green" height="5000" shadow></a-cylinder>
-      <a-cylinder position="-360 0 100" radius="10" color="green" height="5000" shadow></a-cylinder>
-      <a-cylinder position="-360 0 -100" radius="10" color="green" height="5000" shadow></a-cylinder>
+      <a-camera
+        look-controls
+        wasd-controls="acceleration:2000; fly:false"
+        position="0 2 0"
+        rotation-reader
+      >
+        <a-entity
+          cursor="fuse: true; fuseTimeout: 50"
+          position="0 0 -1"
+          geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+          material="color: black; shader: flat"
+        >
+        </a-entity>
+      </a-camera>
 
-      <a-cylinder position="0 0 100" radius="10" color="green" height="5000" shadow></a-cylinder>
+      <!--       <a-sphere position="0 0 100" radius="5" color="green" shadow></a-sphere> -->
+      <a-sphere
+        id="tone-sphere"
+        position="10 0 -50"
+        radius="5"
+        color="blue"
+        shadow
+      ></a-sphere>
 
-
+       <a-sphere position="360 0 100" radius="30" color="green" shadow></a-sphere>
+      <a-sphere position="360 0 -100" radius="30" color="green" shadow></a-sphere>
+      <a-sphere position="-360 0 100" radius="30" color="green" shadow></a-sphere>
+      <a-sphere position="-360 0 -100" radius="30" color="green" shadow></a-sphere>
  
 
-      <a-plane position="0 0 0" rotation="-90 0 0" width="720" height="720" color="#7BC8A4"></a-plane>
-
-
-      
+      <a-plane
+        position="0 0 0"
+        rotation="-90 0 0"
+        width="720"
+        height="720"
+        color="#7BC8A4"
+      ></a-plane>
     </a-scene>
-  </body sc frequency tohere does the button go?
-    
-  </script>
+  </body>
 </html>
