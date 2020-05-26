@@ -75,9 +75,9 @@ AFRAME.registerComponent("rotation-reader", {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = Math.floor(Math.random() * 740) - 360;
-      const y = sign * Math.floor(Math.random() * 360);
-      const z = Math.floor(Math.random() * 740) - 360;
+      const x = sign * Math.floor(Math.random() * 740) + 720;
+      const y = sign * Math.floor(Math.random() * 0);
+      const z = sign *Math.floor(Math.random() * 740);
       console.log([x,y,z])
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
@@ -99,8 +99,7 @@ AFRAME.registerComponent("rotation-reader", {
     const lab = convertHSLtoLAB([hue, saturation, lightness]); // turn off lightness with int
     this.LABlightness = lab[0];
     const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
-    const expFrequency = Math.pow(LABlightness, 1.4)
-    return expFrequency;
+    return frequency;
   },
 
   getCrossFade: function() {
@@ -142,7 +141,6 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
-    // make color
     this.color = {
       hue: this._getHue(this.el.object3D.position.x),
       saturation: this._getSaturation(
@@ -152,20 +150,18 @@ AFRAME.registerComponent("rotation-reader", {
       lightness: this._getLightness()
     };
     const { hue, saturation, lightness } = this.color;
-    
-    // make color strings
     const rgb = convertHSLtoRGB([hue, saturation, lightness]);
     const rgbString = `rgb(${Math.round(rgb[0])}, ${Math.round(
       rgb[1]
     )}, ${Math.round(rgb[2])})`;
     this.hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-    
-    // calculate frequency
     this.frequency = this.getFrequency();
 
-    // color all planes
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", this.hslString));
+
+    //     const cylinders = document.querySelectorAll("a-cylinder");
+    //     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
@@ -174,13 +170,15 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene(rgbString);
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration: ${Math.pow(this.frequency)}; fly:true`);}
+        `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
+      );
+
       if (!this.ballsCreated) {
         this.ballsCreated = true;
       }
-  }
 
       //this.log();
+    }
   }
 });
 
