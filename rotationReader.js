@@ -4,10 +4,9 @@ AFRAME.registerComponent("rotation-reader", {
     this.playing = false;
     this.firstTime = true;
     this.color = {};
+    this.hslString = "";
     this.frequency = null;
     this.LABlightness = null;
-    
-    this.createBalls();
 
     this.camera = document.querySelector("a-camera");
 
@@ -66,20 +65,21 @@ AFRAME.registerComponent("rotation-reader", {
       )}`
     );
   },
-  
+
   createBalls: function() {
     for (let i = 0; i < 10; i++) {
-      const ball = document.createElement('a-sphere')
-      const position = `${Math.floor(Math.random() * 360)}, ${Math.floor(Math.random() * 360)}, ${Math.floor(Math.random() * 360)}`
-      ball.setAttribute('position', position);
-      //radius="5"
-        color="blue"
-        shadow
-        
-      ball.setAttribute('radius', 5)
-      ball.setAttribute('color', 'blue')
-      ball.setAttribute('shadow')
-      document.body.appendChild(ball)
+      const scene = document.querySelector("a-scene");
+      const ball = document.createElement("a-sphere");
+      const position = `${Math.floor(Math.random() * 360)}, ${-Math.floor(
+        Math.random() * 360
+      ) + 1}, ${Math.floor(Math.random() * 360)}`;
+      console.log(position);
+      ball.setAttribute("position", position);
+
+      ball.setAttribute("radius", 5);
+      ball.setAttribute("color", this.hslString);
+      scene.appendChild(ball);
+      console.log(ball);
     }
   },
 
@@ -143,11 +143,11 @@ AFRAME.registerComponent("rotation-reader", {
     const rgbString = `rgb(${Math.round(rgb[0])}, ${Math.round(
       rgb[1]
     )}, ${Math.round(rgb[2])})`;
-    const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    this.hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
 
     const planes = document.querySelectorAll("a-plane");
-    planes.forEach(plane => plane.setAttribute("color", hslString));
+    planes.forEach(plane => plane.setAttribute("color", this.hslString));
 
     //     const cylinders = document.querySelectorAll("a-cylinder");
     //     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
@@ -161,7 +161,9 @@ AFRAME.registerComponent("rotation-reader", {
         "wasd-controls",
         `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
       );
-      this.log();
+      this.createBalls();
+
+      //this.log();
     }
   }
 });
