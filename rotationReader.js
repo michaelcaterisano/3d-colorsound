@@ -58,8 +58,8 @@ AFRAME.registerComponent("rotation-reader", {
     const saturation = this._getSaturation();
     const lightness = this._getLightness();
     const lab = convertHSLtoLAB([hue, saturation, lightness])
-    const frequency = Math.pow(lab[0], 1.3)
-    console.log(frequency)
+    const frequency = Math.pow(lab[0], 1.1)
+    console.log("frequency " + frequency)
     return frequency;
   },
 
@@ -106,6 +106,8 @@ AFRAME.registerComponent("rotation-reader", {
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslColor));
+    
+    const cylinders = document.querySelect
     
     if (this.playing) {
       this.osc.frequency.value = this.getFrequency();
