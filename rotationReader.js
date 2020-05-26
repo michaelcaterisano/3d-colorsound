@@ -95,8 +95,8 @@ AFRAME.registerComponent("rotation-reader", {
     const testColor = "rgb(50, 100, 100)";
 
     scene.setAttribute(
-      "environment",
-      `skyType: gradient; skyColor: ${color};`
+      "background",
+      `color: ${color};`
     );
     console.log(scene)
   },
