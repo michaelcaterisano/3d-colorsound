@@ -53,7 +53,9 @@ AFRAME.registerComponent("rotation-reader", {
     console.log(
       `COLOR: ${JSON.stringify(this.color)} | FREQ: ${this.frequency} | LAB: ${
         this.LABlightness
-      } | CF: ${this.crossFade.fade.value} | LOC: ${JSON.stringify(this.el.object3D.position)}`
+      } | CF: ${this.crossFade.fade.value} | LOC: ${JSON.stringify(
+        this.el.object3D.position
+      )}`
     );
   },
 
@@ -80,20 +82,27 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getSaturation: function() {
+    const x = this.el.object3D.position.x;
+    const z = this.el.object3D.position.z;
+    const distanceFromCenter = this.distance(0, x, 0, z)
+    console.log("distance " + distanceFromCenter)
+    
     const saturation =
-      100 - Math.round(Math.abs(this.el.object3D.position.z) / 3);
+      100 - Math.round(Math.abs(distanceFromCenter) / 3.6);
     return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function() {
     const lightness = Math.round(this.el.object3D.position.y + 50);
     return lightness < 0 ? 0 : lightness;
   },
-  
-  distance: 
+
+  distance: function(x1, x2, y1, y2) {
+    return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+  },
 
   setScene: function(color) {
     const scene = document.querySelector("a-scene");
-    const mainLight = document.querySelector("#mainLight")
+    const mainLight = document.querySelector("#mainLight");
 
     scene.setAttribute("background", `color: ${color};`);
     //mainLight.setAttribute("light", `type: ambient; color: ${color}; intensity: 1`)
@@ -124,7 +133,6 @@ AFRAME.registerComponent("rotation-reader", {
       this.crossFade.fade.value = this.getCrossFade();
       this.setScene(rgbString);
       this.log();
-
     }
   }
 });
