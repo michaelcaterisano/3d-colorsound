@@ -102,7 +102,7 @@ AFRAME.registerComponent("rotation-reader", {
 
     document
       .querySelector("a-scene")
-      .setAttribute("environment", `preset: forest; skyType: color; skyColor: ${rgbString}; ground: none`);
+      .setAttribute("environment", `skyType: color; skyColor: #1d7444; ground: none`);
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslString));
@@ -114,6 +114,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.osc.frequency.value = this.frequency;
       this.crossFade.fade.value = this.getCrossFade();
       this.log();
+      console.log(rgbString)
     }
   }
 });
