@@ -99,7 +99,8 @@ AFRAME.registerComponent("rotation-reader", {
     const lab = convertHSLtoLAB([hue, saturation, lightness]); // turn off lightness with int
     this.LABlightness = lab[0];
     const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
-    return frequency;
+    const expFrequency = Math.pow(LABlightness, 1.4)
+    return expFrequency;
   },
 
   getCrossFade: function() {
@@ -166,9 +167,6 @@ AFRAME.registerComponent("rotation-reader", {
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", this.hslString));
 
-    //     const cylinders = document.querySelectorAll("a-cylinder");
-    //     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
-
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
       this.osc2.frequency.value = this.frequency * (2 / 3);
@@ -176,15 +174,13 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene(rgbString);
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
-      );
-
+        `acceleration: ${Math.pow(this.frequency)}; fly:true`);}
       if (!this.ballsCreated) {
         this.ballsCreated = true;
       }
+  }
 
       //this.log();
-    }
   }
 });
 
