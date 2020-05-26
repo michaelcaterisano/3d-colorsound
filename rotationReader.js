@@ -141,6 +141,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
+    // make color
     this.color = {
       hue: this._getHue(this.el.object3D.position.x),
       saturation: this._getSaturation(
@@ -150,13 +151,18 @@ AFRAME.registerComponent("rotation-reader", {
       lightness: this._getLightness()
     };
     const { hue, saturation, lightness } = this.color;
+    
+    // make color strings
     const rgb = convertHSLtoRGB([hue, saturation, lightness]);
     const rgbString = `rgb(${Math.round(rgb[0])}, ${Math.round(
       rgb[1]
     )}, ${Math.round(rgb[2])})`;
     this.hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    
+    // calculate frequency
     this.frequency = this.getFrequency();
 
+    // color all planes
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", this.hslString));
 
