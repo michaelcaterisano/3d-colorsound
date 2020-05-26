@@ -19,7 +19,7 @@
   </head>
   <body>
     <a-scene>
-<!--       <a-entity id="mainLight" light=""></a-entity>
+      <!--       <a-entity id="mainLight" light=""></a-entity>
  -->
       <a-assets>
         <!-- ... -->
@@ -54,18 +54,33 @@
         shadow
       ></a-sphere>
 
-      
-
-      <a-sphere
-        id="tone-sphere"
-        position="360 0 100"
+      <a-cylinder
+        position="360 0 0"
         radius="5"
-        color="blue"
-        emit="true"
-        shadow
-      ></a-sphere>
+        height="100"
+        color="grey"
+      ></a-cylinder>
+      <a-cylinder
+        position="-360 0 0"
+        radius="5"
+        height="100"
+        color="grey"
+      ></a-cylinder>
 
-<!--       <a-entity
+      <a-cylinder
+        position="0 0 360"
+        radius="5"
+        height="100"
+        color="grey"
+      ></a-cylinder>
+      <a-cylinder
+        position="0 0 -360"
+        radius="5"
+        height="100"
+        color="grey"
+      ></a-cylinder>
+
+      <!--       <a-entity
         area-light="intensity:1; width:720; height:360; color: blue;"
         position="360 50 0"
         rotation="0 90 0"
@@ -82,8 +97,9 @@
       <a-plane
         position="0 0 0"
         rotation="-90 0 0"
-        width="510"
-        height="600"
+        width="720"
+        height="720"
+        roughness=".8"
       ></a-plane>
     </a-scene>
   </body>
