@@ -5,6 +5,8 @@
     <meta name="description" content="Hello, WebVR! • A-Frame" />
     <link rel="stylesheet" src="main.css" />
     <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.1.0/dist/aframe-environment-component.min.js"></script>
+
     <script type="text/javascript" src="convert.js"></script>
     <script
       type="text/javascript"
@@ -14,7 +16,7 @@
     <script src="rotationReader.js"></script>
   </head>
   <body>
-    <a-scene fog>
+    <a-scene environment="skyType: color; skyColor: red">
       <a-camera
         look-controls
         wasd-controls="acceleration:2000; fly:false"
@@ -39,11 +41,10 @@
         shadow
       ></a-sphere>
 
-       <a-sphere position="360 0 100" radius="30" color="green" shadow></a-sphere>
+      <!--       <a-sphere position="360 0 100" radius="30" color="green" shadow></a-sphere>
       <a-sphere position="360 0 -100" radius="30" color="green" shadow></a-sphere>
       <a-sphere position="-360 0 100" radius="30" color="green" shadow></a-sphere>
-      <a-sphere position="-360 0 -100" radius="30" color="green" shadow></a-sphere>
- 
+      <a-sphere position="-360 0 -100" radius="30" color="green" shadow></a-sphere> -->
 
       <a-plane
         position="0 0 0"
