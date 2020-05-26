@@ -43,18 +43,6 @@ AFRAME.registerComponent("rotation-reader", {
     console.log("start");
   },
 
-  togglePlaying: function() {
-    if (!this.playing) {
-      console.log("start");
-      env.triggerAttack();
-      this.playing = true;
-    } else {
-      //       env.triggerRelease()
-      //       osc.stop()
-      //       this.playing = false;
-    }
-  },
-
   updateSynth: function() {},
 
   getFrequency: function() {
@@ -83,22 +71,8 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
-    //this.updateSynth()
 
-    // `position` is a three.js Vector3.
     const position = this.el.object3D.position;
-
-    // function getHueMod(position) {
-    //   return Math.abs(position.x)
-    // }
-
-    //     function getSaturationMod(position) {
-    //       return Math.round(Math.abs(position.z))
-    //     }
-
-    //     function getLightnessMod(position) {
-    //       return Math.round(Math.abs(position.y + 50))
-    //     }
 
     const hslColor = `hsl(${this._getHue()}, ${100}%, ${this._getLightness()}%)`;
 
