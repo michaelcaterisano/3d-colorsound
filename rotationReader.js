@@ -19,6 +19,9 @@ AFRAME.registerComponent("rotation-reader", {
         this.startSynth();
       }
     });
+    
+            this.createBalls();
+
   },
 
   createSynth: function() {
@@ -68,22 +71,25 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 5000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
-      const x = Math.floor(Math.random() * 360);
-      const y = -Math.floor(Math.random() * 360) + 1;
-      const z = Math.floor(Math.random() * 360);
+      const sign = Math.random() < 0.5 ? -1 : 1;
+      const x = sign * Math.floor(Math.random() * 740);
+      const y = - Math.floor(Math.random() * 720);
+      const z = sign *Math.floor(Math.random() * 740);
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
       const ballColor = `hsl(${this._getHue(x)}, ${this._getSaturation(
         x,
         z
-      )}, ${this._getLightness()})`;
+      )}%, ${this._getLightness()}%)`;
+      
+      console.log(ballColor)
 
       ball.setAttribute("radius", 5);
-      ball.setAttribute("color");
+      ball.setAttribute("color", ballColor);
       scene.appendChild(ball);
       console.log(ball);
     }
@@ -170,7 +176,6 @@ AFRAME.registerComponent("rotation-reader", {
       );
 
       if (!this.ballsCreated) {
-        this.createBalls();
         this.ballsCreated = true;
       }
 
