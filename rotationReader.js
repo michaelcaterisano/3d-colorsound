@@ -31,7 +31,7 @@ AFRAME.registerComponent("rotation-reader", {
     this.oscVolume = new Tone.Volume(-10);
     this.osc.chain(this.oscVolume);
 
-    this.noiseVolume = new Tone.Volume(-20);
+    this.noiseVolume = new Tone.Volume(-40);
     this.noise.chain(this.noiseVolume);
 
     this.oscVolume.connect(this.crossFade, 0, 0);
@@ -94,7 +94,7 @@ AFRAME.registerComponent("rotation-reader", {
     const mainLight = document.querySelector("#mainLight")
 
     scene.setAttribute("background", `color: ${color};`);
-    mainLight.setAttribute("light", `type: ambient; color: ${color}; intensity: 1`)
+    //mainLight.setAttribute("light", `type: ambient; color: ${color}; intensity: 1`)
   },
 
   tick: function() {
