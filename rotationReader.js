@@ -25,15 +25,14 @@ AFRAME.registerComponent("rotation-reader", {
     //   release: 0.8
     // });
     this.osc = new Tone.OmniOscillator();
-    this.noise = new Tone.Noise({type: "brown"});
+    this.noise = new Tone.Noise({ type: "brown" });
     this.crossFade = new Tone.CrossFade(this.getCrossFade());
-    
+
     this.oscVolume = new Tone.Volume(-10);
-    this.osc.chain(this.oscVolume)
-    
-    
-    this.noiseVolume = new Tone.Volume(-10)
-    this.noise.chain(this.noiseVolume)
+    this.osc.chain(this.oscVolume);
+
+    this.noiseVolume = new Tone.Volume(-10);
+    this.noise.chain(this.noiseVolume);
 
     this.oscVolume.connect(this.crossFade, 0, 0);
     this.noiseVolume.connect(this.crossFade, 0, 1);
@@ -42,7 +41,7 @@ AFRAME.registerComponent("rotation-reader", {
 
   startSynth: function() {
     this.osc.start();
-    this.noise.start()
+    this.noise.start();
 
     this.frequency = this.getFrequency();
     this.osc.frequency.value = this.frequency;
@@ -81,11 +80,19 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getSaturation: function() {
-    const saturation =  100 - Math.round(Math.abs(this.el.object3D.position.z) / 3);
+    const saturation =
+      100 - Math.round(Math.abs(this.el.object3D.position.z) / 3);
     return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function() {
     return Math.round(Math.abs(this.el.object3D.position.z + 50));
+  },
+
+  setScene: function(color) {
+    const scene = document.querySelector("a-scene");
+
+    scene.setAttribute("environment", `preset: forest; skyColor: ${color};`);
+    //scene.setAttribute("background", `color: ${color}`);
   },
 
   tick: function() {
@@ -95,26 +102,26 @@ AFRAME.registerComponent("rotation-reader", {
       lightness: 50
     };
     const { hue, saturation, lightness } = this.color;
-    const rgb = convertHSLtoRGB([hue, saturation, lightness])
-    const rgbString = `rgb(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])})`
+    const rgb = convertHSLtoRGB([hue, saturation, lightness]);
+    const rgbString = `rgb(${Math.round(rgb[0])}, ${Math.round(
+      rgb[1]
+    )}, ${Math.round(rgb[2])})`;
     const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
 
-    document
-      .querySelector("a-scene")
-      .setAttribute("background", `color: ${hslString}`);
+    this.setScene(rgbString);
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslString));
 
-//     const cylinders = document.querySelectorAll("a-cylinder");
-//     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
+    //     const cylinders = document.querySelectorAll("a-cylinder");
+    //     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
       this.crossFade.fade.value = this.getCrossFade();
       this.log();
-      console.log(rgbString)
+      console.log(rgbString);
     }
   }
 });
