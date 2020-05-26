@@ -74,9 +74,9 @@ AFRAME.registerComponent("rotation-reader", {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = sign * Math.floor(Math.random() * 740) + 720;
-      const y = sign * Math.floor(Math.random() * 0);
-      const z = sign * Math.floor(Math.random() * 740);
+      const x = Math.floor(Math.random() * 720) - 240;
+      const y = Math.floor(Math.random() * -720);
+      const z = Math.floor(Math.random() * 720) - 240;
       console.log([x, y, z]);
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
@@ -97,7 +97,7 @@ AFRAME.registerComponent("rotation-reader", {
     const lab = convertHSLtoLAB([hue, saturation, lightness]); // turn off lightness with int
     this.LABlightness = lab[0];
     const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
-    return Math.pow(this.LABlightness, 1.5);
+    return frequency;
   },
 
   getCrossFade: function() {
@@ -168,12 +168,8 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene(rgbString);
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.5)}; fly:true`
       );
-
-      if (!this.ballsCreated) {
-        this.ballsCreated = true;
-      }
 
       //this.log();
     }
