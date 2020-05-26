@@ -6,6 +6,8 @@ AFRAME.registerComponent("rotation-reader", {
     this.color = {};
     this.frequency = null;
     this.LABlightness = null;
+    
+    this.createBalls();
 
     this.camera = document.querySelector("a-camera");
 
@@ -63,6 +65,22 @@ AFRAME.registerComponent("rotation-reader", {
         this.el.object3D.position
       )}`
     );
+  },
+  
+  createBalls: function() {
+    for (let i = 0; i < 10; i++) {
+      const ball = document.createElement('a-sphere')
+      const position = `${Math.floor(Math.random() * 360)}, ${Math.floor(Math.random() * 360)}, ${Math.floor(Math.random() * 360)}`
+      ball.setAttribute('position', position);
+      //radius="5"
+        color="blue"
+        shadow
+        
+      ball.setAttribute('radius', 5)
+      ball.setAttribute('color', 'blue')
+      ball.setAttribute('shadow')
+      document.body.appendChild(ball)
+    }
   },
 
   getFrequency: function() {
