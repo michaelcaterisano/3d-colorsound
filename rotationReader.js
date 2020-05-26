@@ -3,7 +3,7 @@ AFRAME.registerComponent("rotation-reader", {
     this.osc = null;
     this.playing = false;
     this.firstTime = true;
-    this.color = null;
+    this.color = {};
     this.frequency = null;
     this.LABlightness = null;
 
@@ -24,7 +24,13 @@ AFRAME.registerComponent("rotation-reader", {
     //   sustain: 1.0,
     //   release: 0.8
     // });
-    this.osc = new Tone.OmniOscillator().toMaster();
+    this.osc = new Tone.OmniOscillator()
+    this.noise = new Tone.Noise("brown")
+    this.crossFade = new Tone.CrossFade(this.getCrossFade());
+    
+    this.osc.connect(this.crossFade, 0, 0);
+    this.noise.connect(this.crossFade, 0, 1)
+    this.crossFade.toMaster();
   },
 
   startSynth: function() {
@@ -37,15 +43,21 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   log: function() {
-    console.log(`COLOR: ${this.color} | FREQ: ${this.frequency} | LAB: ${this.LABlightness}`);
+    console.log(`COLOR: ${JSON.stringify(this.color)} | FREQ: ${this.frequency} | LAB: ${this.LABlightness} | CF: ${this.crossFade.fade}`);
   },
 
   getFrequency: function() {
-    const hsl = this.color;
-    const lab = convertHSLtoLAB([hsl[0], hsl[1], hsl[2]]);
+    const {hue, saturation, lightness} = this.color;
+    const lab = convertHSLtoLAB([hue, saturation, lightness]);
     this.LABlightness = lab[0]
     const frequency = this._scale(this.LABlightness, 30, 90, 200, 700)
     return frequency;
+  },
+  
+  getCrossFade: function() {
+    const {saturation} = this.color;
+    const crossFadeValue = this._scale(saturation, 0, 100, 0, 1)
+    return crossFadeValue;
   },
 
   _scale: function(value, inMin, inMax, outMin, outMax) {
@@ -64,9 +76,11 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
-    this.color = [this._getHue(), this._getSaturation(), 50]
-    const hslString = `hsl(${this.color[0]}, ${this.color[1]}%, ${this.color[2]}%)`;
+    this.color = {hue: this._getHue(), saturation: this._getSaturation(), lightness: 50}
+    const {hue, saturation, lightness} = this.color
+    const hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
+    
 
     document
       .querySelector("a-scene")
@@ -80,6 +94,7 @@ AFRAME.registerComponent("rotation-reader", {
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
+      this.crossFade.fade.value = this.getCrossFade();
     }
     
     this.log();
