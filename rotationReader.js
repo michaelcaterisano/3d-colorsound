@@ -28,7 +28,7 @@ AFRAME.registerComponent("rotation-reader", {
     this.noise = new Tone.Noise({type: "brown"});
     this.crossFade = new Tone.CrossFade(this.getCrossFade());
     
-    this.oscVolume = new Tone.Volume(-3);
+    this.oscVolume = new Tone.Volume(-10);
     this.osc.chain(this.oscVolume)
     
     
