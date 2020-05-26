@@ -67,7 +67,7 @@ AFRAME.registerComponent("rotation-reader", {
 
   getFrequency: function() {
     const { hue, saturation, lightness } = this.color;
-    const lab = convertHSLtoLAB([hue, saturation, lightness]);
+    const lab = convertHSLtoLAB([hue, saturation, lightness]); // turn off lightness with int
     this.LABlightness = lab[0];
     const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
     return frequency;
@@ -98,7 +98,8 @@ AFRAME.registerComponent("rotation-reader", {
   },
   _getLightness: function() {
     const lightness = Math.round(this.el.object3D.position.y + 50);
-    return lightness < 0 ? 0 : lightness;
+    //return lightness < 0 ? 0 : lightness;
+    return 50;
   },
 
   distance: function(x1, x2, y1, y2) {
@@ -138,10 +139,10 @@ AFRAME.registerComponent("rotation-reader", {
       this.osc2.frequency.value = this.frequency * (2 / 3);
       this.crossFade.fade.value = this.getCrossFade();
       this.setScene(rgbString);
-      // this.camera.setAttribute(
-      //   "wasd-controls",
-      //   `acceleration:${Math.pow(this.frequency, 1.4)}; fly:false`
-      // );
+      this.camera.setAttribute(
+        "wasd-controls",
+        `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
+      );
       this.log();
     }
   }
