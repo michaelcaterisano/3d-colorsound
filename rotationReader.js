@@ -2,6 +2,8 @@
 
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
+    console.log(convertHSLtoRGB([0, 100, 50]))
+
     this.synth = null;
     this.playing = false;
     this.firstTime = true;
