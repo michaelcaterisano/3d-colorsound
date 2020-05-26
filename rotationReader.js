@@ -5,6 +5,7 @@ AFRAME.registerComponent("rotation-reader", {
     this.firstTime = true;
     this.color = null;
     this.frequency = null;
+    this.LABlightness = null;
 
     const toneSphere = document.querySelector("#tone-sphere");
 
@@ -36,16 +37,14 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   log: function() {
-    console.log(``);
+    console.log(`COLOR: ${this.color} | FREQ: ${this.frequency} | LAB: ${this.LABlightness}`);
   },
 
   getFrequency: function() {
-    const hue = this._getHue();
-    const saturation = this._getSaturation();
-    const lightness = this._getLightness();
-    const lab = convertHSLtoLAB([hue, saturation, lightness]);
+    const hsl = this.color;
+    const lab = convertHSLtoLAB([hsl[0], hsl[1], hsl[2]]);
+    this.LABlightness = lab[0]
     const frequency = Math.pow(lab[0], 1.1);
-    console.log("frequency " + frequency);
     return frequency;
   },
 
@@ -65,22 +64,25 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
-    this.color = `hsl(${this._getHue()}, ${100}%, ${50}%)`;
+    this.color = [this._getHue(), 100, 50]
+    const hslString = `hsl(${this.color[0]}, ${this.color[1]}%, ${this.color[2]}%)`;
     this.frequency = this.getFrequency();
 
     document
       .querySelector("a-scene")
-      .setAttribute("background", `color: ${this.color}`);
+      .setAttribute("background", `color: ${hslString}`);
 
     const planes = document.querySelectorAll("a-plane");
-    planes.forEach(plane => plane.setAttribute("color", this.color));
+    planes.forEach(plane => plane.setAttribute("color", hslString));
 
     const cylinders = document.querySelectorAll("a-cylinder");
-    cylinders.forEach(cylinder => cylinder.setAttribute("color", this.color));
+    cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
 
     if (this.playing) {
       this.osc.frequency.value = this.frequency;
     }
+    
+    this.log();
   }
 });
 
