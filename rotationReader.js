@@ -102,7 +102,7 @@ AFRAME.registerComponent("rotation-reader", {
 
     document
       .querySelector("a-scene")
-      .setAttribute("environment", `skyType: color; skyColor: #1d7444; ground: none`);
+      .setAttribute("background", `color: ${hslString}`);
 
     const planes = document.querySelectorAll("a-plane");
     planes.forEach(plane => plane.setAttribute("color", hslString));
