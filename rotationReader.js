@@ -1,57 +1,51 @@
-
-
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
-
     this.osc = null;
     this.playing = false;
     this.firstTime = true;
-    
-    this.createSynth()
+    this.color = null;
+    this.frequency = null;
 
     const toneSphere = document.querySelector("#tone-sphere");
+
     toneSphere.addEventListener("fusing", () => {
       if (!this.playing) {
-      this.createSynth();
-      this.startSynth();
+        this.createSynth();
+        this.startSynth();
       }
-     
     });
   },
-  
+
   createSynth: function() {
-    console.log("create synth")
-    const env = new Tone.AmplitudeEnvelope({
-      attack: 0.1,
-      decay: 0.2,
-      sustain: 1.0,
-      release: 0.8
-    });
-    this.osc = new Tone.OmniOscillator().toMaster()
+    // const env = new Tone.AmplitudeEnvelope({
+    //   attack: 0.1,
+    //   decay: 0.2,
+    //   sustain: 1.0,
+    //   release: 0.8
+    // });
+    this.osc = new Tone.OmniOscillator().toMaster();
   },
 
   startSynth: function() {
-    console.log("start")
     this.osc.start();
-    
-    const frequency = this.getFrequency();
-    console.log(frequency)
-    this.osc.frequency.value = frequency;
-    // console.log(this.osc.frequency)
+
+    this.frequency = this.getFrequency();
+    this.osc.frequency.value = this.frequency;
 
     this.playing = true;
-    console.log("start");
   },
 
-  updateSynth: function() {},
+  log: function() {
+    console.log(``);
+  },
 
   getFrequency: function() {
     const hue = this._getHue();
     const saturation = this._getSaturation();
     const lightness = this._getLightness();
-    const lab = convertHSLtoLAB([hue, saturation, lightness])
-    const frequency = Math.pow(lab[0], 1.1)
-    console.log("frequency " + frequency)
+    const lab = convertHSLtoLAB([hue, saturation, lightness]);
+    const frequency = Math.pow(lab[0], 1.1);
+    console.log("frequency " + frequency);
     return frequency;
   },
 
@@ -71,29 +65,23 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
-
-    const position = this.el.object3D.position;
-
-    const hslColor = `hsl(${this._getHue()}, ${100}%, ${this._getLightness()}%)`;
-
-    //console.log(hslColor)
+    this.color = `hsl(${this._getHue()}, ${100}%, ${50}%)`;
+    this.frequency = this.getFrequency();
 
     document
       .querySelector("a-scene")
-      .setAttribute("background", `color: ${hslColor}`);
+      .setAttribute("background", `color: ${this.color}`);
 
     const planes = document.querySelectorAll("a-plane");
-    planes.forEach(plane => plane.setAttribute("color", hslColor));
-    
-    const cylinders = document.querySelectorAll("a-cylinder")
-    cylinders.forEach(cylinder => cylinder.setAttribute("color", hslColor))
-    
-    if (this.playing) {
-      this.osc.frequency.value = this.getFrequency();
-    }
-  },
-  
+    planes.forEach(plane => plane.setAttribute("color", this.color));
 
+    const cylinders = document.querySelectorAll("a-cylinder");
+    cylinders.forEach(cylinder => cylinder.setAttribute("color", this.color));
+
+    if (this.playing) {
+      this.osc.frequency.value = this.frequency;
+    }
+  }
 });
 
 // if over 100
