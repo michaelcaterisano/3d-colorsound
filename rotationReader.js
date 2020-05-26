@@ -53,7 +53,7 @@ AFRAME.registerComponent("rotation-reader", {
     console.log(
       `COLOR: ${JSON.stringify(this.color)} | FREQ: ${this.frequency} | LAB: ${
         this.LABlightness
-      } | CF: ${this.crossFade.fade.value}`
+      } | CF: ${this.crossFade.fade.value} | LOC: ${JSON.stringify(this.el.object3D.position)}`
     );
   },
 
