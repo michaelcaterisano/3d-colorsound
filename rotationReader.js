@@ -83,7 +83,7 @@ AFRAME.registerComponent("rotation-reader", {
       const ballColor = `hsl(${this._getHue(x)}, ${this._getSaturation(
         x,
         z
-      )}%, ${this._getLightness(y)}%)`;
+      )}%, ${this._getLightness(x, y)}%)`;
 
       ball.setAttribute("radius", 5);
       ball.setAttribute("color", ballColor);
@@ -119,8 +119,10 @@ AFRAME.registerComponent("rotation-reader", {
     const saturation = 100 - Math.round(Math.abs(distanceFromCenter) / 3.6);
     return saturation < 0 ? 0 : saturation;
   },
-  _getLightness: function(y) {
-    const lightness = Math.round((y + 1) /20  + 50);
+  _getLightness: function(x, y) {
+    const distanceFromCenter = this.distance(0, x, 0, y)
+    
+    const lightness = Math.round(distanceFromCenter)
     return lightness < 0 ? 0 : lightness;
     //return 50;
   },
@@ -147,7 +149,7 @@ AFRAME.registerComponent("rotation-reader", {
         this.el.object3D.position.x,
         this.el.object3D.position.z
       ),
-      lightness: this._getLightness(this.el.object3D.position.y)
+      lightness: this._getLightness(this.el.object3D.position.x, this.el.object3D.position.y)
     };
     const { hue, saturation, lightness } = this.color;
     const rgb = convertHSLtoRGB([hue, saturation, lightness]);
