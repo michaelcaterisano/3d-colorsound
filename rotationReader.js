@@ -50,7 +50,7 @@ AFRAME.registerComponent("rotation-reader", {
   startSynth: function() {
     this.osc.start();
     this.osc2.start();
-    this.noise.start();
+    //this.noise.start();
 
     this.frequency = this.getFrequency();
     this.osc.frequency.value = this.frequency;
