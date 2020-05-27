@@ -122,8 +122,8 @@ AFRAME.registerComponent("rotation-reader", {
   _getLightness: function(x, y) {
     const distanceFromCenter = this.distance(0, x, 0, y)
     
-    const lightness = Math.round(distanceFromCenter)
-    return lightness < 0 ? 0 : lightness;
+    const lightness = 150 - Math.round(distanceFromCenter / 10)
+    return lightness < 0 ? 0 : lightness > 100 ? 100 : lightness;
     //return 50;
   },
 
@@ -172,10 +172,10 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene();
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.2)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.6)}; fly:true`
       );
 
-      this.log();
+      //this.log();
     }
   }
 });
