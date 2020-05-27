@@ -170,7 +170,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene();
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.23)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.4)}; fly:true`
       );
 
       this.log();
