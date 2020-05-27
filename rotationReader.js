@@ -110,7 +110,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position);
+    return Math.abs(position / 3.6);
   },
 
   _getSaturation: function(x, z) {
@@ -120,9 +120,9 @@ AFRAME.registerComponent("rotation-reader", {
     return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function(x, y) {
-    const distanceFromCenter = this.distance(0, x, 0, y)
+    const distanceFromCenter = this.distance(0, x, -720, y)
     
-    const lightness = 150 - Math.round(distanceFromCenter / 10)
+    const lightness = 50 - Math.round(distanceFromCenter)
     return lightness < 0 ? 0 : lightness > 100 ? 100 : lightness;
     //return 50;
   },
