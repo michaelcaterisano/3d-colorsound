@@ -70,13 +70,13 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 5000; i++) {
+    for (let i = 0; i < 10000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = Math.floor(Math.random() * 720) - 360;
+      const x = Math.floor(Math.random() * 1440) - 720;
       const y = Math.floor(Math.random() * -1440);
-      const z = Math.floor(Math.random() * 720) - 240;
+      const z = Math.floor(Math.random() * 1440) - 480;
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
@@ -110,7 +110,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position);
+    return Math.abs(position * .5);
   },
 
   _getSaturation: function(x, z) {
@@ -138,6 +138,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   tick: function() {
+    // update color
     this.color = {
       hue: this._getHue(this.el.object3D.position.x),
       saturation: this._getSaturation(
@@ -154,8 +155,8 @@ AFRAME.registerComponent("rotation-reader", {
     this.hslString = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     this.frequency = this.getFrequency();
 
-    const planes = document.querySelectorAll("a-plane");
-    planes.forEach(plane => plane.setAttribute("color", this.hslString));
+    // const planes = document.querySelectorAll("a-plane");
+    // planes.forEach(plane => plane.setAttribute("color", this.hslString));
 
     //     const cylinders = document.querySelectorAll("a-cylinder");
     //     cylinders.forEach(cylinder => cylinder.setAttribute("color", hslString));
@@ -167,7 +168,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene(rgbString);
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.3)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.2)}; fly:true`
       );
 
       this.log();
