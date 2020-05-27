@@ -110,21 +110,21 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position / 3.6);
+    return Math.abs(position / 2);
   },
 
   _getSaturation: function(x, z) {
     const distanceFromCenter = this.distance(0, x, 0, z);
 
-    const saturation = 100 - Math.round(Math.abs(distanceFromCenter) / 3.6);
+    const saturation = 100 - Math.round(Math.abs(distanceFromCenter) / 14.4);
     return saturation < 0 ? 0 : saturation;
   },
   _getLightness: function(x, y) {
-    const distanceFromCenter = this.distance(0, x, -720, y)
+    const distanceFromCenter = this.distance(0, x, 0, y)
     
-    const lightness = 50 - Math.round(distanceFromCenter)
-    return lightness < 0 ? 0 : lightness > 100 ? 100 : lightness;
-    //return 50;
+    const lightness = Math.round(distanceFromCenter) + 50
+    //return lightness < 0 ? 0 : lightness > 100 ? 100 : lightness;
+    return 50;
   },
 
   distance: function(x1, x2, y1, y2) {
@@ -175,7 +175,7 @@ AFRAME.registerComponent("rotation-reader", {
         `acceleration:${Math.pow(this.frequency, 1.6)}; fly:true`
       );
 
-      //this.log();
+      this.log();
     }
   }
 });
