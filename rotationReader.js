@@ -111,7 +111,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position) * 5;
+    return Math.abs(position);
   },
 
   _getSaturation: function(x, z) {
