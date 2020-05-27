@@ -70,12 +70,12 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 15000; i++) {
+    for (let i = 0; i < 5000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
       const x = Math.floor(Math.random() * 1440) - 720;
-      const y = Math.floor(Math.random() * -2880);
+      const y = Math.floor(Math.random() * -1440);
       const z = Math.floor(Math.random() * 1440) - 480;
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
@@ -170,7 +170,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene();
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.2)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.23)}; fly:true`
       );
 
       this.log();
