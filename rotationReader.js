@@ -20,7 +20,7 @@ AFRAME.registerComponent("rotation-reader", {
       }
     });
 
-    //this.createBalls();
+    this.createBalls();
   },
 
   createSynth: function() {
@@ -70,12 +70,12 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 10000; i++) {
+    for (let i = 0; i < 15000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
       const x = Math.floor(Math.random() * 1440) - 720;
-      const y = Math.floor(Math.random() * -1440);
+      const y = Math.floor(Math.random() * -2880);
       const z = Math.floor(Math.random() * 1440) - 480;
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
@@ -95,7 +95,7 @@ AFRAME.registerComponent("rotation-reader", {
     const { hue, saturation, lightness } = this.color;
     const lab = convertHSLtoLAB([hue, saturation, lightness]); // turn off lightness with int
     this.LABlightness = lab[0];
-    const frequency = this._scale(this.LABlightness, 30, 90, 50, 400);
+    const frequency = this._scale(this.LABlightness, 0, 100, 50, 500);
     return frequency;
   },
 
@@ -110,7 +110,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position * .5);
+    return Math.abs(position);
   },
 
   _getSaturation: function(x, z) {
