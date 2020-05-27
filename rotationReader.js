@@ -20,7 +20,7 @@ AFRAME.registerComponent("rotation-reader", {
       }
     });
 
-    this.createBalls();
+    //this.createBalls();
   },
 
   createSynth: function() {
@@ -129,11 +129,13 @@ AFRAME.registerComponent("rotation-reader", {
     return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
   },
 
-  setScene: function(color) {
+  setScene: function() {
     const scene = document.querySelector("a-scene");
     const mainLight = document.querySelector("#mainLight");
+    
+    const {hue, saturation, lightness} = this.color
 
-    scene.setAttribute("background", `color: ${color};`);
+    scene.setAttribute("background", `color: hsl(${hue}, ${saturation}%, ${lightness}%);`);
     //mainLight.setAttribute("light", `type: ambient; color: ${color}; intensity: 1`)
   },
 
@@ -165,7 +167,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.osc.frequency.value = this.frequency;
       this.osc2.frequency.value = this.frequency * (2 / 3);
       this.crossFade.fade.value = this.getCrossFade();
-      this.setScene(rgbString);
+      this.setScene();
       this.camera.setAttribute(
         "wasd-controls",
         `acceleration:${Math.pow(this.frequency, 1.2)}; fly:true`
