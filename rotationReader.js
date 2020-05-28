@@ -70,17 +70,17 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 4000; i++) {
+    for (let i = 0; i < 7000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
       const x = Math.floor(Math.random() * 2880) - 1440;
-      const y = sign * Math.floor(Math.random() * 720);
+      const y = Math.floor(Math.random() * -800) + 400;
       const z = Math.floor(Math.random() * 2880) - 960;
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
-      const ballColor = `hsl(${this._getHue(z)}, ${this._getSaturation(
+      const ballColor = `hsl(${this._getHue(x)}, ${this._getSaturation(
         x,
         z
       )}%, ${this._getLightness(x, y)}%)`;
@@ -144,7 +144,7 @@ AFRAME.registerComponent("rotation-reader", {
   tick: function() {
     // update color
     this.color = {
-      hue: this._getHue(this.el.object3D.position.z),
+      hue: this._getHue(this.el.object3D.position.x),
       saturation: this._getSaturation(
         this.el.object3D.position.x,
         this.el.object3D.position.z
