@@ -70,7 +70,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 7000; i++) {
+    for (let i = 0; i < 4000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
