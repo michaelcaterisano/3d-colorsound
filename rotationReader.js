@@ -1,6 +1,7 @@
 // add scale variable
-const HUE_SCALE = 4;
-const SATURATION_SCALE = 20;
+const HUE_SCALE = 5;
+const SATURATION_SCALE = HUE_SCALE * 5;
+const VERTICAL_SCALE = -50
 
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
@@ -78,8 +79,9 @@ AFRAME.registerComponent("rotation-reader", {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = sign * Math.floor(Math.random() * 100 * SATURATION_SCALE);
-      const y = Math.floor(Math.random() * 1000) - 5;
+      const x = sign * Math.floor(Math.random() * 100 * SATURATION_SCALE *2);
+      //const y = Math.floor(Math.random() * VERTICAL_SCALE)
+      const y = -50
       const z = Math.floor(Math.random() * 100 * SATURATION_SCALE) - (100 * SATURATION_SCALE / 2);
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
@@ -182,7 +184,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene();
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.7)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.3)}; fly:true`
       );
 
       this.log();
