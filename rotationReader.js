@@ -1,5 +1,6 @@
 // add scale variable
 const HUE_SCALE = 4;
+const SATURATION_SCALE = 20;
 
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
@@ -73,13 +74,13 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   createBalls: function() {
-    for (let i = 0; i < 5000; i++) {
+    for (let i = 0; i < 10000; i++) {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = sign * Math.floor(Math.random() * 360 * HUE_SCALE);
-      const y = Math.floor(Math.random() * 500) - 250;
-      const z = Math.floor(Math.random() * 1440) - 720;
+      const x = sign * Math.floor(Math.random() * 100 * SATURATION_SCALE);
+      const y = Math.floor(Math.random() * 1000) - 5;
+      const z = Math.floor(Math.random() * 100 * SATURATION_SCALE) - (100 * SATURATION_SCALE / 2);
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
@@ -117,7 +118,7 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getSaturation: function(x, z) {
-    const distanceFromCenter = this.distance(0, x, 0, z) / 20;
+    const distanceFromCenter = this.distance(0, x, 0, z) / SATURATION_SCALE;
 
     const saturation = 100 - Math.round(Math.abs(distanceFromCenter));
     return saturation < 0 ? 0 : saturation;
