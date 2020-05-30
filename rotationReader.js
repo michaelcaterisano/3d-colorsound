@@ -1,3 +1,6 @@
+// add scale variable
+const HUE_SCALE = 4;
+
 AFRAME.registerComponent("rotation-reader", {
   init: function() {
     this.osc = null;
@@ -74,9 +77,9 @@ AFRAME.registerComponent("rotation-reader", {
       const scene = document.querySelector("a-scene");
       const ball = document.createElement("a-sphere");
       const sign = Math.random() < 0.5 ? -1 : 1;
-      const x = sign * Math.floor(Math.random() * 720)
-      const y = Math.floor(Math.random() * 100) - 50; 
-      const z = Math.floor(Math.random() * 720) 
+      const x = sign * Math.floor(Math.random() * 360 * HUE_SCALE);
+      const y = Math.floor(Math.random() * 500) - 250;
+      const z = Math.floor(Math.random() * 1440) - 720;
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
@@ -85,7 +88,7 @@ AFRAME.registerComponent("rotation-reader", {
         z
       )}%, ${this._getLightness(x, y)}%)`;
 
-      ball.setAttribute("radius", 1);
+      ball.setAttribute("radius", 3);
       ball.setAttribute("color", ballColor);
       scene.appendChild(ball);
     }
@@ -110,20 +113,19 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position) /2;
+    return Math.abs(position) / HUE_SCALE;
   },
 
   _getSaturation: function(x, z) {
-    const distanceFromCenter = this.distance(0, x, 0, z) /16;
+    const distanceFromCenter = this.distance(0, x, 0, z) / 20;
 
     const saturation = 100 - Math.round(Math.abs(distanceFromCenter));
     return saturation < 0 ? 0 : saturation;
-    
   },
   _getLightness: function(x, y) {
-    const distanceFromCenter = this.distance(0, x, 0, y)
-    
-    const lightness = Math.round(distanceFromCenter) + 50
+    const distanceFromCenter = this.distance(0, x, 0, y);
+
+    const lightness = Math.round(distanceFromCenter) + 50;
     //return lightness < 0 ? 0 : lightness > 100 ? 100 : lightness;
     return 50;
   },
@@ -135,10 +137,13 @@ AFRAME.registerComponent("rotation-reader", {
   setScene: function() {
     const scene = document.querySelector("a-scene");
     const mainLight = document.querySelector("#mainLight");
-    
-    const {hue, saturation, lightness} = this.color
 
-    scene.setAttribute("background", `color: hsl(${hue}, ${saturation}%, ${lightness}%);`);
+    const { hue, saturation, lightness } = this.color;
+
+    scene.setAttribute(
+      "background",
+      `color: hsl(${hue}, ${saturation}%, ${lightness}%);`
+    );
     //mainLight.setAttribute("light", `type: ambient; color: ${color}; intensity: 1`)
   },
 
@@ -150,7 +155,10 @@ AFRAME.registerComponent("rotation-reader", {
         this.el.object3D.position.x,
         this.el.object3D.position.z
       ),
-      lightness: this._getLightness(this.el.object3D.position.x, this.el.object3D.position.y)
+      lightness: this._getLightness(
+        this.el.object3D.position.x,
+        this.el.object3D.position.y
+      )
     };
     const { hue, saturation, lightness } = this.color;
     const rgb = convertHSLtoRGB([hue, saturation, lightness]);
@@ -173,7 +181,7 @@ AFRAME.registerComponent("rotation-reader", {
       this.setScene();
       this.camera.setAttribute(
         "wasd-controls",
-        `acceleration:${Math.pow(this.frequency, 1.3)}; fly:true`
+        `acceleration:${Math.pow(this.frequency, 1.7)}; fly:true`
       );
 
       this.log();
