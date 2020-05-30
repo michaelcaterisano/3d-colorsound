@@ -76,7 +76,7 @@ AFRAME.registerComponent("rotation-reader", {
       const sign = Math.random() < 0.5 ? -1 : 1;
       const x = sign * Math.floor(Math.random() * 720)
       const y = Math.floor(Math.random() * 100) - 50; 
-      const z = Math.floor(Math.random() * 0) 
+      const z = Math.floor(Math.random() * 720) 
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
 
@@ -110,15 +110,15 @@ AFRAME.registerComponent("rotation-reader", {
   },
 
   _getHue: function(position) {
-    return Math.abs(position);
+    return Math.abs(position) /2;
   },
 
   _getSaturation: function(x, z) {
-    const distanceFromCenter = this.distance(0, x, 0, z);
+    const distanceFromCenter = this.distance(0, x, 0, z) /16;
 
-    const saturation = 100 - Math.round(Math.abs(distanceFromCenter) / 5);
-    //return saturation < 0 ? 0 : saturation;
-    return 100;
+    const saturation = 100 - Math.round(Math.abs(distanceFromCenter));
+    return saturation < 0 ? 0 : saturation;
+    
   },
   _getLightness: function(x, y) {
     const distanceFromCenter = this.distance(0, x, 0, y)
