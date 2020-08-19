@@ -81,7 +81,7 @@ AFRAME.registerComponent("rotation-reader", {
       const sign = Math.random() < 0.5 ? -1 : 1;
       const x = sign * Math.floor(Math.random() * 100 * SATURATION_SCALE *2);
       //const y = Math.floor(Math.random() * VERTICAL_SCALE)
-      const y = -50
+      const y = Math.floor(Math.random() * 400) - 200
       const z = Math.floor(Math.random() * 100 * SATURATION_SCALE) - (100 * SATURATION_SCALE / 2);
       const position = `${x}, ${y}, ${z}`;
       ball.setAttribute("position", position);
