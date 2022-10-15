@@ -24,8 +24,9 @@ AFRAME.registerComponent("rotation-reader", {
         this.startSynth();
       }
     });
-
     this.createBalls();
+
+
   },
 
   createSynth: function() {
